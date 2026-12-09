@@ -3,96 +3,229 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090c">
-<title>ProCore</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProCore AI</title>
 
 <style>
-:root{
---bg:#09090c;--panel:#19191f;--panel2:#24242c;
---line:#363640;--text:#f5f5f7;--muted:#a4a4af;
---purple:#927cff;--purple2:#7659ed;
+:root {
+  --bg:#09090d;
+  --panel:#111116;
+  --panel2:#191920;
+  --purple:#8b5cf6;
+  --purple2:#a78bfa;
+  --text:#f5f3ff;
+  --muted:#9995a8;
+  --border:#292632;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.app{height:100dvh;display:flex}
-.sidebar{width:265px;background:#111115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:15px 12px;flex-shrink:0;z-index:5}
-.brand{display:flex;justify-content:center;align-items:center;padding:10px 8px 22px}
-.brand img{width:100%;max-width:220px;height:auto;display:block;object-fit:contain}
-.sidebtn{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;color:#dddde5;padding:13px;border-radius:10px;text-align:left}
-.sidebtn:hover{background:var(--panel2)}
-.sidebtn svg{color:#b8b8c5}
-.side-label{font-size:11px;letter-spacing:1.5px;color:#777783;padding:23px 13px 8px}
-.history{flex:1;overflow:auto}
-.history button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;color:#c9c9d2;padding:11px;border-radius:9px;font-size:13px}
-.history button:hover{background:var(--panel)}
-.side-bottom{border-top:1px solid var(--line);padding-top:10px}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100dvh}
-.topbar{height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #24242b;background:#101014}
-.top-left,.top-right{display:flex;align-items:center;gap:12px}
-.menu-btn,.settings-btn{width:42px;height:42px;display:grid;place-items:center;background:none;border:0;color:white;border-radius:10px}
-.menu-btn:hover,.settings-btn:hover{background:var(--panel)}
-.top-brand{font-size:24px;font-weight:800;letter-spacing:-1px}
-.core{color:var(--purple)}
-.class-select{background:var(--panel);color:white;border:1px solid #41414c;border-radius:11px;padding:10px;outline:none}
-.class-select option,.dialog select option{background:#222;color:white}
-.content{flex:1;overflow:auto;padding:20px}
-.chat-area{width:min(790px,100%);margin:auto;min-height:100%;display:flex;flex-direction:column}
-.welcome{text-align:center;padding:9vh 8px 28px}
-.monogram{width:78px;height:78px;border-radius:23px;background:linear-gradient(145deg,#a18aff,#7051e8);display:grid;place-items:center;margin:0 auto 27px;font-family:Georgia,serif;font-size:42px;font-weight:bold;color:white}
-.welcome h1{font-size:clamp(30px,5vw,43px);line-height:1.2;margin:0 auto 15px;letter-spacing:-1px}
-.welcome p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto 32px;max-width:580px}
-.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:11px;text-align:left}
-.suggestion{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);color:#eee;border-radius:15px;padding:17px;text-align:left;min-height:65px}
-.suggestion:hover{border-color:var(--purple)}
-.suggestion svg{color:var(--purple);flex-shrink:0}
-.messages{display:flex;flex-direction:column;gap:16px;padding:15px 0 30px}
-.message{max-width:92%;padding:14px 17px;border-radius:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.message.user{align-self:flex-end;background:#292435;border:1px solid #443b5c}
-.message.assistant{align-self:flex-start;background:#17171d;border:1px solid #303039}
-.message a{color:#b4a3ff}
-.composer-area{flex-shrink:0;padding:9px 18px 13px;background:var(--bg)}
-.composer{width:min(790px,100%);margin:auto;background:#202027;border:1px solid #41414b;border-radius:23px;padding:11px 13px}
-#prompt{width:100%;min-height:48px;max-height:130px;resize:none;border:0;outline:0;background:transparent;color:white;padding:8px;font-size:16px;line-height:1.5}
-#prompt::placeholder{color:#aaaab3}
-.composer-tools{display:flex;align-items:center;gap:7px;padding:0 3px}
-.tool{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#dedee7;border-radius:10px}
-.tool:hover{background:#33333d;color:var(--purple)}
-.send{margin-left:auto;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:white;color:#101014}
-.send:hover{background:var(--purple);color:white}
-.send svg{width:24px;height:24px;stroke-width:2.2}
-.footer-note{text-align:center;color:#858590;font-size:12px;padding-top:11px}
-.hidden-file{display:none}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:15px}
-.dialog{width:min(460px,100%);max-height:88dvh;overflow:auto;background:#19191f;border:1px solid #3b3b46;border-radius:18px;padding:22px}
-.dialog h2{margin:0 0 8px;font-size:22px}
-.dialog p{color:var(--muted);font-size:13px;line-height:1.5}
-.dialog label{display:block;color:#c5c5cf;font-size:13px;margin:15px 0 7px}
-.dialog input,.dialog textarea,.dialog select{width:100%;background:#24242c;color:white;border:1px solid #44444f;border-radius:10px;padding:12px;outline:none}
-.dialog textarea{resize:vertical}
-.action{background:var(--purple2);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;margin-top:15px}
-.cancel{background:#303039;margin-left:7px}
-@media(max-width:700px){
-.sidebar{position:fixed;left:-280px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 35px #0008}
-.sidebar.open{left:0}
-.topbar{height:64px;padding:0 10px}
-.top-brand{font-size:21px}
-.top-left,.top-right{gap:6px}
-.class-select{max-width:110px;padding:9px 5px;font-size:13px}
-.content{padding:12px}
-.welcome{padding:8vh 3px 22px}
-.welcome h1{font-size:32px}
-.welcome p{font-size:14px;margin-bottom:25px}
-.suggestions{grid-template-columns:1fr;gap:9px}
-.suggestion{min-height:58px;padding:13px;font-size:14px}
-.composer-area{padding:7px 9px 9px}
-.composer{border-radius:21px;padding:9px}
-.message{max-width:97%}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100dvh;
+  overflow:hidden;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.app {display:flex;height:100dvh}
+.sidebar {
+  width:265px;
+  background:#0d0d12;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:18px 13px;
+  transition:.25s;
+  flex-shrink:0;
+}
+.logo {
+  width:100%;
+  max-height:75px;
+  object-fit:contain;
+  margin:0 auto 22px;
+}
+.new-chat,.side-button {
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px;
+  border-radius:10px;
+  text-align:left;
+  margin-bottom:8px;
+  width:100%;
+}
+.new-chat {
+  background:var(--purple);
+  border:0;
+  color:white;
+  font-weight:bold;
+}
+.side-button:hover,.new-chat:hover {filter:brightness(1.2)}
+.side-title {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.4px;
+  margin:22px 8px 10px;
+}
+.sidebar-scroll {overflow:auto;flex:1}
+.class-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.class-button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:8px;
+  padding:9px 3px;
+  font-size:12px;
+}
+.class-button.active {
+  border-color:var(--purple);
+  background:#29203e;
+}
+.subjects {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  padding:0 8px;
+}
+.sidebar-bottom {padding-top:12px}
+.main {flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar {
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  border-bottom:1px solid var(--border);
+}
+.topbar-title {font-weight:bold}
+.status {font-size:12px;color:var(--muted)}
+.status.ready {color:#a78bfa}
+.menu-button {
+  background:none;border:0;color:white;font-size:23px;
+}
+.chat-area {
+  flex:1;
+  overflow-y:auto;
+  padding:30px 18px 25px;
+}
+.welcome {
+  max-width:700px;
+  margin:11vh auto 0;
+  text-align:center;
+}
+.welcome h1 {font-size:34px;margin:0 0 12px}
+.welcome h1 span {color:var(--purple2)}
+.welcome p {color:var(--muted);line-height:1.6}
+.suggestions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:30px;
+}
+.suggestion {
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:12px;
+  padding:15px;
+  text-align:left;
+}
+.suggestion:hover {border-color:var(--purple)}
+.messages {max-width:780px;margin:auto}
+.message {
+  display:flex;
+  gap:13px;
+  margin:0 0 25px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.avatar {
+  width:30px;height:30px;flex-shrink:0;
+  border-radius:9px;
+  display:grid;place-items:center;
+  background:#29203e;
+  color:var(--purple2);
+  font-size:12px;font-weight:bold;
+}
+.message.user .avatar {background:#25252d;color:white}
+.message-content {flex:1;padding-top:3px}
+.message-content p {margin:0 0 10px}
+.message-content pre {
+  white-space:pre-wrap;
+  overflow-x:auto;
+  background:#17151e;
+  padding:12px;
+  border-radius:9px;
+}
+.composer-wrap {
+  padding:12px 18px 18px;
+  background:linear-gradient(transparent,var(--bg) 20%);
+}
+.composer {
+  max-width:780px;
+  margin:auto;
+  border:1px solid #383044;
+  background:#15141b;
+  border-radius:17px;
+  padding:10px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+}
+.composer:focus-within {border-color:var(--purple)}
+#prompt {
+  flex:1;
+  resize:none;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  min-height:28px;
+  max-height:150px;
+  padding:7px;
+}
+.icon-button {
+  width:36px;height:36px;
+  background:transparent;
+  border:0;
+  color:#c7c0d6;
+  border-radius:9px;
+  font-size:19px;
+}
+.icon-button:hover {background:#29203e}
+.send-button {
+  width:38px;height:38px;
+  border:0;border-radius:11px;
+  background:var(--purple);
+  color:white;font-size:19px;
+}
+.send-button:disabled {opacity:.4}
+.disclaimer {
+  max-width:780px;
+  margin:9px auto 0;
+  text-align:center;
+  color:#777181;
+  font-size:10px;
+}
+#fileInput {display:none}
+.typing {color:var(--muted);font-size:13px}
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;z-index:5;top:0;bottom:0;left:0;
+    transform:translateX(-100%);
+  }
+  .sidebar.open {transform:translateX(0)}
+  .welcome {margin-top:8vh}
+  .welcome h1 {font-size:27px}
+  .suggestions {grid-template-columns:1fr}
+  .chat-area {padding:22px 13px}
+  .composer-wrap {padding:10px}
 }
 </style>
 </head>
@@ -101,497 +234,505 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
- <div class="brand">
-  <img src="./procore-logo.png" alt="PC ProCore">
- </div>
+  <img class="logo" src="./procore-logo.png" alt="ProCore"
+       onerror="this.style.display='none'">
 
- <button class="sidebtn" onclick="newChat()">
-  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat
- </button>
- <button class="sidebtn" onclick="openSearch()">
-  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Search chats
- </button>
+  <button class="new-chat" onclick="newChat()">＋ New chat</button>
+  <button class="side-button" onclick="searchChats()">⌕ Search chats</button>
 
- <div class="side-label">CHAT HISTORY</div>
- <div class="history" id="history"></div>
+  <div class="sidebar-scroll">
+    <div class="side-title">YOUR WORKSPACE</div>
+    <button class="side-button" onclick="showHistory()">Chat history</button>
+    <button class="side-button" onclick="showMemory()">Saved memory</button>
+    <button class="side-button" onclick="showPersonalisation()">Personalisation</button>
+    <button class="side-button" onclick="openNCERT()">NCERT textbooks</button>
 
- <div class="side-bottom">
-  <button class="sidebtn" onclick="openMemory()">
-   <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9c.9.7 1.5 1.5 1.5 2.6h4c0-1.1.6-1.9 1.5-2.6A6 6 0 0 0 12 3Z"/><path d="M10 20h4M10 17h4"/></svg>Saved memory
-  </button>
-  <button class="sidebtn" onclick="openPersonalisation()">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>Personalisation
-  </button>
-  <button class="sidebtn" onclick="openNCERT()">
-   <svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22V5.5ZM21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5A2.5 2.5 0 0 1 21 22V5.5Z"/></svg>NCERT textbooks
-  </button>
- </div>
+    <div class="side-title">SELECT CLASS</div>
+    <div class="class-list" id="classList"></div>
+
+    <div class="side-title">SUBJECTS</div>
+    <div class="subjects">
+      Mathematics<br>
+      Science<br>
+      English<br>
+      Hindi<br>
+      Sanskrit<br>
+      Social Science<br>
+      Physics<br>
+      Chemistry<br>
+      Biology<br>
+      Commerce<br>
+      Humanities
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <button class="side-button" onclick="clearHistory()">Clear chat history</button>
+  </div>
 </aside>
 
 <main class="main">
-<header class="topbar">
- <div class="top-left">
-  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
-   <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
-  <div class="top-brand">Pro<span class="core">Core</span></div>
- </div>
- <div class="top-right">
-  <select class="class-select" id="classSelect" onchange="saveClass()">
-   <option value="">Class</option>
-   <option>Class 1</option><option>Class 2</option><option>Class 3</option>
-   <option>Class 4</option><option>Class 5</option><option>Class 6</option>
-   <option>Class 7</option><option>Class 8</option><option>Class 9</option>
-   <option>Class 10</option><option>Class 11</option><option>Class 12</option>
-  </select>
-  <button class="settings-btn" onclick="openPersonalisation()" aria-label="Settings">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>
-  </button>
- </div>
-</header>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-button" onclick="toggleSidebar()">☰</button>
+      <span class="topbar-title">ProCore</span>
+    </div>
+    <span class="status" id="status">AI not loaded</span>
+  </header>
 
-<section class="content" id="content">
- <div class="chat-area">
-  <div class="welcome" id="welcome">
-   <div class="monogram">PC</div>
-   <h1>What can I help you with?</h1>
-   <p>Your learning companion. Ask questions, explore ideas and discover knowledge.</p>
-   <div class="suggestions">
-    <button class="suggestion" onclick="quickAsk('Explain a science topic in simple English.')">
-     <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7c3-1 5 0 7 3 2-3 4-4 7-3M5 17c3 1 5 0 7-3 2 3 4 4 7 3"/></svg>Explain a science topic
-    </button>
-    <button class="suggestion" onclick="quickAsk('Help me solve a maths problem step by step.')">
-     <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M12 6v6M8 16h8"/></svg>Solve a Maths problem
-    </button>
-    <button class="suggestion" onclick="quickAsk('Help me revise a chapter.')">
-     <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Revise a chapter
-    </button>
-    <button class="suggestion" onclick="quickAsk('Give me a practice quiz.')">
-     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.3 1-2 1.4-2 3M12 17h.01"/></svg>Practice questions
-    </button>
-   </div>
+  <section class="chat-area" id="chatArea">
+    <div class="welcome" id="welcome">
+      <h1>Welcome to <span>ProCore</span></h1>
+      <p>Your learning assistant. Ask questions, explore ideas and understand new topics.</p>
+      <div class="suggestions">
+        <button class="suggestion" onclick="askSuggestion('Explain photosynthesis simply')">Explain photosynthesis</button>
+        <button class="suggestion" onclick="askSuggestion('Help me solve a maths problem')">Help with mathematics</button>
+        <button class="suggestion" onclick="askSuggestion('What is artificial intelligence?')">What is artificial intelligence?</button>
+        <button class="suggestion" onclick="askSuggestion('Give me a short study plan')">Create a study plan</button>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
+
+  <div class="composer-wrap">
+    <div class="composer">
+      <input id="fileInput" type="file" accept=".txt,.pdf,.docx">
+      <button class="icon-button" title="Attach document" onclick="document.getElementById('fileInput').click()">＋</button>
+      <textarea id="prompt" rows="1" placeholder="Message ProCore..."></textarea>
+      <button class="icon-button" title="Voice input" onclick="startVoice()">♩</button>
+      <button class="send-button" id="sendButton" title="Send" onclick="sendMessage()">↑</button>
+    </div>
+    <div class="disclaimer" id="fileStatus">ProCore can make mistakes. Check important information.</div>
   </div>
-  <div class="messages" id="messages"></div>
- </div>
-</section>
-
-<section class="composer-area">
- <div class="composer">
-  <textarea id="prompt" rows="1" placeholder="Ask ProCore anything..."></textarea>
-  <div class="composer-tools">
-   <button class="tool" onclick="$('fileInput').click()" aria-label="Attach document">
-    <svg viewBox="0 0 24 24"><path d="M8 12.5 15.5 5a4 4 0 0 1 5.7 5.7l-9.1 9.1a6 6 0 0 1-8.5-8.5l9-9"/></svg>
-   </button>
-   <input class="hidden-file" id="fileInput" type="file" accept=".txt,.pdf,.docx" onchange="readFile(this.files[0])">
-
-   <button class="tool" id="speakerButton" onclick="toggleSpeech()" aria-label="Spoken answers">
-    <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
-   </button>
-
-   <!-- MICROPHONE IS IMMEDIATELY LEFT OF SEND -->
-   <button class="tool" id="micButton" onclick="startVoice()" aria-label="Voice input">
-    <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
-   </button>
-
-   <button class="send" id="sendButton" onclick="sendMessage()" aria-label="Send">
-    <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-   </button>
-  </div>
- </div>
- <div class="footer-note">Wikipedia connected · Local memory enabled</div>
-</section>
 </main>
 </div>
 
-<div class="overlay" id="personalOverlay" onclick="if(event.target===this)closeDialogs()">
- <div class="dialog">
-  <h2>Personalisation</h2>
-  <p>Set your learning preferences.</p>
-  <label>Your class</label>
-  <select id="settingClass">
-   <option>Class 1</option><option>Class 2</option><option>Class 3</option>
-   <option>Class 4</option><option>Class 5</option><option>Class 6</option>
-   <option>Class 7</option><option>Class 8</option><option>Class 9</option>
-   <option>Class 10</option><option>Class 11</option><option>Class 12</option>
-  </select>
-  <label>Favourite subject</label>
-  <select id="settingSubject">
-   <option>All subjects</option><option>Mathematics</option><option>Science</option>
-   <option>English</option><option>Hindi</option><option>Sanskrit</option>
-   <option>Social Science</option><option>Physics</option><option>Chemistry</option>
-   <option>Biology</option><option>Computer Science</option><option>Commerce</option>
-   <option>Humanities</option>
-  </select>
-  <label>Explanation style</label>
-  <textarea id="settingStyle" rows="3" placeholder="Simple English, step by step..."></textarea>
-  <label>Saved memory</label>
-  <textarea id="settingMemory" rows="3" placeholder="Learning preferences..."></textarea>
-  <button class="action" onclick="savePersonalisation()">Save changes</button>
-  <button class="action cancel" onclick="closeDialogs()">Close</button>
- </div>
-</div>
+<script type="module">
+import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
-<div class="overlay" id="memoryOverlay" onclick="if(event.target===this)closeDialogs()">
- <div class="dialog">
-  <h2>Saved memory</h2>
-  <p>Stored in this browser on this device.</p>
-  <div id="memoryDisplay" style="white-space:pre-wrap;line-height:1.7;margin-top:15px"></div>
-  <button class="action" onclick="closeDialogs();openPersonalisation()">Edit memory</button>
-  <button class="action cancel" onclick="closeDialogs()">Close</button>
- </div>
-</div>
+const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const statusEl = document.getElementById("status");
 
-<div class="overlay" id="searchOverlay" onclick="if(event.target===this)closeDialogs()">
- <div class="dialog">
-  <h2>Search chats</h2>
-  <input id="searchInput" placeholder="Search conversations..." oninput="showSearchResults()">
-  <div id="searchResults" style="margin-top:15px"></div>
-  <button class="action cancel" onclick="closeDialogs()">Close</button>
- </div>
-</div>
+window.procoreEngine = null;
+window.procoreReady = false;
+window.procoreLoadError = "";
+
+async function loadAI() {
+  if (!navigator.gpu) {
+    statusEl.textContent = "WebGPU unavailable";
+    window.procoreLoadError =
+      "This browser does not support WebGPU. Try a compatible browser or device.";
+    return;
+  }
+
+  statusEl.textContent = "Loading AI model...";
+
+  try {
+    window.procoreEngine = await CreateMLCEngine(MODEL, {
+      initProgressCallback: (progress) => {
+        const percent = Math.round((progress.progress || 0) * 100);
+        statusEl.textContent = progress.text || `Loading AI ${percent}%`;
+      }
+    });
+
+    window.procoreReady = true;
+    statusEl.textContent = "AI ready";
+    statusEl.classList.add("ready");
+  } catch (error) {
+    console.error(error);
+    window.procoreLoadError =
+      "The AI model could not load. Check your browser, internet connection and available device memory.";
+    statusEl.textContent = "AI loading failed";
+  }
+}
+
+window.procoreAIReady = loadAI();
+</script>
 
 <script>
-const $=id=>document.getElementById(id);
-let chats=JSON.parse(localStorage.getItem("procore_chats")||"[]");
-let currentChat=null;
-let speechEnabled=true;
-let attachedText="";
-let busy=false;
+const $ = id => document.getElementById(id);
 
-function prefs(){
- try{return JSON.parse(localStorage.getItem("procore_prefs")||"{}")}
- catch{return {}}
+let currentClass = localStorage.getItem("procore_class") || "7";
+let chats = JSON.parse(localStorage.getItem("procore_chats") || "[]");
+let currentChat = null;
+let documentText = "";
+let busy = false;
+
+function saveChats() {
+  localStorage.setItem("procore_chats", JSON.stringify(chats));
 }
-function saveChats(){
- try{localStorage.setItem("procore_chats",JSON.stringify(chats))}
- catch{alert("Browser storage is full.")}
- renderHistory();
+
+function makeChat() {
+  return {
+    id: Date.now(),
+    title: "New chat",
+    messages: []
+  };
 }
-function saveClass(){
- const p=prefs();p.studentClass=$("classSelect").value;
- localStorage.setItem("procore_prefs",JSON.stringify(p));
-}
-function newChat(){
- currentChat={id:Date.now(),title:"New chat",messages:[]};
- chats.unshift(currentChat);saveChats();renderMessages();
- $("welcome").style.display="block";
- $("sidebar").classList.remove("open");
- $("prompt").focus();
-}
-function renderHistory(){
- $("history").innerHTML="";
- chats.forEach(c=>{
-  const b=document.createElement("button");
-  b.textContent=c.title||"New chat";
-  b.onclick=()=>{currentChat=c;renderMessages();$("sidebar").classList.remove("open")};
-  $("history").appendChild(b);
- });
-}
-function renderMessages(){
- $("messages").innerHTML="";
- if(!currentChat)return;
- currentChat.messages.forEach(m=>addBubble(m.role,m.text,false));
- $("welcome").style.display=currentChat.messages.length?"none":"block";
-}
-function addBubble(role,text,save=true){
- const d=document.createElement("div");
- d.className="message "+(role==="user"?"user":"assistant");
- d.textContent=text;
- $("messages").appendChild(d);
- $("content").scrollTop=$("content").scrollHeight;
- if(save&&currentChat){
-  currentChat.messages.push({role,text});
+
+function newChat() {
+  currentChat = makeChat();
+  chats.unshift(currentChat);
   saveChats();
- }
- return d;
-}
-function quickAsk(t){$("prompt").value=t;sendMessage()}
-
-/* Short conversational replies first */
-function conversationalReply(q){
- const s=q.trim().toLowerCase().replace(/[.!?]+$/,"");
-
- if(/^(hi|hello|hey|hii|good morning|good afternoon|good evening)$/.test(s))
-  return "Hey! How can I help you today?";
-
- if(/^(how are you|how r u|how are you doing)$/.test(s))
-  return "I'm ready to help! What would you like to talk about?";
-
- if(/^(thanks|thank you|thx)$/.test(s))
-  return "You're welcome!";
-
- if(/^(bye|goodbye|see you)$/.test(s))
-  return "See you! Have a great day.";
-
- if(/^(who are you|what are you)$/.test(s))
-  return "I'm ProCore, your learning assistant. I can help with study questions and look up information on Wikipedia.";
-
- if(/^(what can you do|help)$/.test(s))
-  return "I can help you explore topics, look up information, practise school subjects and read uploaded documents. What would you like to try?";
-
- return null;
+  $("messages").innerHTML = "";
+  $("welcome").style.display = "block";
+  $("prompt").value = "";
+  documentText = "";
+  $("fileStatus").textContent =
+    "ProCore can make mistakes. Check important information.";
+  $("sidebar").classList.remove("open");
 }
 
-/* Basic built-in study help */
-function studyReply(q){
- const s=q.toLowerCase();
-
- if(/photosynthesis/.test(s))
-  return "Photosynthesis is how green plants make food using sunlight, water and carbon dioxide. It takes place mainly in the leaves. Oxygen is released during the process.";
-
- if(/gravity/.test(s))
-  return "Gravity is the force that attracts objects with mass towards each other. Earth's gravity pulls objects towards the ground.";
-
- if(/fraction/.test(s))
-  return "A fraction shows part of a whole. It has a numerator on top and a denominator at the bottom. For example, 1/2 means one of two equal parts.";
-
- if(/evaporation/.test(s))
-  return "Evaporation is the process in which a liquid changes into vapour from its surface.";
-
- if(/quiz|practice questions/.test(s))
-  return "Let's practise! Tell me your class, subject and chapter, and I can help you make practice questions.";
-
- if(/revise|revision/.test(s))
-  return "Sure! Which chapter would you like to revise?";
-
- return null;
+if (chats.length) {
+  currentChat = chats[0];
+} else {
+  currentChat = makeChat();
+  chats.push(currentChat);
+  saveChats();
 }
 
-async function wikipediaSearch(q){
- const url="https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="
- +encodeURIComponent(q)+"&format=json&origin=*&srlimit=2";
- const response=await fetch(url);
- if(!response.ok)throw Error("Wikipedia is unavailable.");
- const data=await response.json();
- const results=data.query?.search||[];
- if(!results.length)return [];
- const ids=results.map(x=>x.pageid).join("|");
- const detail=await fetch("https://en.wikipedia.org/w/api.php?action=query&pageids="
- +ids+"&prop=extracts&exintro=1&explaintext=1&format=json&origin=*");
- if(!detail.ok)throw Error("Could not load article.");
- const info=await detail.json();
- return results.map(x=>({
-  title:x.title,
-  extract:(info.query.pages[x.pageid]?.extract||"").slice(0,650),
-  url:"https://en.wikipedia.org/?curid="+x.pageid
- }));
-}
-
-function calculate(q){
- const s=q.replace(/,/g,"").trim();
- if(!/^[\d\s()+\-*/.%]+$/.test(s)||!/[+\-*/%]/.test(s))return null;
- try{
-  const result=Function('"use strict";return ('+s+')')();
-  if(Number.isFinite(result))return "The answer is "+result+".";
- }catch{}
- return null;
-}
-
-async function createAnswer(q,doc){
- const greeting=conversationalReply(q);
- if(greeting&&!doc)return greeting;
-
- const local=studyReply(q);
- const math=calculate(q);
- if(math&&!doc)return math;
-
- let answer="";
- if(local)answer=local;
-
- if(doc){
-  answer+=(answer?"\n\n":"")+"I've read the document. Here's an extract:\n\n"+doc.slice(0,2200);
-  if(doc.length>2200)answer+="\n\nThe document is longer than this preview.";
- }
-
- /* Only search Wikipedia when the question needs factual information */
- const shouldSearch=q&&q.length>3&&!/^(thanks|thank you|bye|goodbye|hello|hi|hey)$/i.test(q.trim());
-
- if(shouldSearch){
-  const articles=await wikipediaSearch(q);
-  if(articles.length){
-   if(answer)answer+="\n\n";
-   answer+="I found this information:\n\n";
-   articles.forEach((a,i)=>{
-    answer+=(i+1)+". "+a.title+"\n"+(a.extract||"Open the article for details.")+
-    "\n"+a.url+"\n\n";
-   });
-  }else if(!answer){
-   answer="I couldn't find a matching Wikipedia article. Could you try asking in a different way?";
+function buildClasses() {
+  const box = $("classList");
+  for (let i = 1; i <= 12; i++) {
+    const button = document.createElement("button");
+    button.className = "class-button" + (String(i) === currentClass ? " active" : "");
+    button.textContent = "Class " + i;
+    button.onclick = () => {
+      currentClass = String(i);
+      localStorage.setItem("procore_class", currentClass);
+      buildClasses();
+    };
+    box.appendChild(button);
   }
- }
+}
+buildClasses();
 
- if(!answer)answer="Tell me a little more about what you'd like to know, and I'll try to help.";
-
- const p=prefs();
- if(p.style&&q&&!greeting)answer+="\n\nI'll keep your preference in mind: "+p.style;
- return answer;
+function toggleSidebar() {
+  $("sidebar").classList.toggle("open");
 }
 
-async function sendMessage(){
- if(busy)return;
- const q=$("prompt").value.trim();
- if(!q&&!attachedText)return;
- if(!currentChat)newChat();
+function renderMessage(role, content) {
+  $("welcome").style.display = "none";
+  const row = document.createElement("div");
+  row.className = "message " + role;
 
- $("prompt").value="";
- $("welcome").style.display="none";
- if(currentChat.messages.length===0)currentChat.title=(q||"Document chat").slice(0,36);
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "YOU" : "PC";
 
- const doc=attachedText;
- attachedText="";
- addBubble("user",q+(doc?"\n[Document attached]":""));
+  const text = document.createElement("div");
+  text.className = "message-content";
+  text.textContent = content;
 
- busy=true;
- $("sendButton").disabled=true;
- const loading=addBubble("assistant","One moment...",false);
+  row.append(avatar, text);
+  $("messages").appendChild(row);
+  $("chatArea").scrollTop = $("chatArea").scrollHeight;
+}
 
- try{
-  const answer=await createAnswer(q,doc);
-  loading.textContent=answer;
-  currentChat.messages.push({role:"assistant",text:answer});
-  saveChats();
+function restoreChat() {
+  $("messages").innerHTML = "";
+  if (!currentChat) return;
 
-  if(speechEnabled&&"speechSynthesis" in window){
-   speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(answer.slice(0,1800));
-   u.lang="en-IN";
-   speechSynthesis.speak(u);
+  currentChat.messages.forEach(m => {
+    renderMessage(m.role, m.content);
+  });
+
+  if (!currentChat.messages.length) {
+    $("welcome").style.display = "block";
   }
- }catch(e){
-  loading.textContent="I couldn't connect to Wikipedia. Please check your internet connection and try again.";
-  currentChat.messages.push({role:"assistant",text:loading.textContent});
+}
+restoreChat();
+
+function addMessage(role, content) {
+  currentChat.messages.push({role, content});
+  if (role === "user" && currentChat.title === "New chat") {
+    currentChat.title = content.slice(0, 35);
+  }
   saveChats();
- }finally{
-  busy=false;
-  $("sendButton").disabled=false;
-  $("content").scrollTop=$("content").scrollHeight;
- }
+  renderMessage(role, content);
 }
 
-function openPersonalisation(){
- const p=prefs();
- $("settingClass").value=p.studentClass||"Class 7";
- $("settingSubject").value=p.subject||"All subjects";
- $("settingStyle").value=p.style||"Simple English, step by step.";
- $("settingMemory").value=p.memory||"";
- $("personalOverlay").style.display="flex";
+function askSuggestion(text) {
+  $("prompt").value = text;
+  sendMessage();
 }
-function savePersonalisation(){
- const p={
-  studentClass:$("settingClass").value,
-  subject:$("settingSubject").value,
-  style:$("settingStyle").value,
-  memory:$("settingMemory").value
- };
- localStorage.setItem("procore_prefs",JSON.stringify(p));
- $("classSelect").value=p.studentClass;
- closeDialogs();
+
+async function createAnswer(question) {
+  if (!window.procoreReady || !window.procoreEngine) {
+    if (window.procoreLoadError) return window.procoreLoadError;
+    return "The AI model is still loading. Please wait until the status says AI ready, then try again.";
+  }
+
+  const systemPrompt = `
+You are ProCore, a helpful and intelligent learning assistant.
+
+Your job:
+- Create your own original answers using your knowledge.
+- Never copy or paste long Wikipedia search results.
+- Never pretend that you searched or verified something if you did not.
+- Answer naturally, like a helpful person having a conversation.
+- Use simple, clear English suitable for a school student.
+- Give a direct answer first.
+- Usually keep answers short, around 2 to 5 sentences.
+- Use headings or bullet points only when they make the answer easier to understand.
+- If the user asks for more detail, explain more.
+- If the user asks a follow-up, use the previous conversation.
+- For school questions, explain step by step when useful.
+- If you are uncertain, say so honestly.
+- Do not invent sources, facts, quotations or links.
+- Do not repeat the question unnecessarily.
+- Do not begin every answer with phrases like "Certainly" or "Of course".
+- Do not give a long essay unless requested.
+
+The selected school class is Class ${currentClass}.
+`;
+
+  const history = currentChat.messages.slice(-10).map(m => ({
+    role: m.role,
+    content: m.content
+  }));
+
+  if (documentText) {
+    history.push({
+      role: "user",
+      content: "Document context:\n" + documentText.slice(0, 12000)
+    });
+  }
+
+  history.push({role: "user", content: question});
+
+  const result = await window.procoreEngine.chat.completions.create({
+    messages: [
+      {role: "system", content: systemPrompt},
+      ...history
+    ],
+    temperature: 0.7,
+    max_tokens: 300
+  });
+
+  return result.choices?.[0]?.message?.content?.trim()
+    || "I couldn't create an answer. Please try again.";
 }
-function openMemory(){
- const p=prefs();
- $("memoryDisplay").textContent="Class: "+(p.studentClass||"Not selected")+
- "\nSubject: "+(p.subject||"Not selected")+
- "\nExplanation style: "+(p.style||"Not set")+
- "\n\nSaved information:\n"+(p.memory||"No saved memory.");
- $("memoryOverlay").style.display="flex";
-}
-function openSearch(){
- $("searchOverlay").style.display="flex";
- $("searchInput").value="";
- showSearchResults();
-}
-function showSearchResults(){
- const q=$("searchInput").value.toLowerCase().trim();
- const box=$("searchResults");box.innerHTML="";
- const found=chats.filter(c=>(c.title||"").toLowerCase().includes(q)||
- c.messages.some(m=>m.text.toLowerCase().includes(q)));
- found.forEach(c=>{
-  const b=document.createElement("button");
-  b.className="sidebtn";b.textContent=c.title||"New chat";
-  b.onclick=()=>{currentChat=c;renderMessages();closeDialogs()};
-  box.appendChild(b);
- });
- if(!found.length)box.textContent="No matching chats found.";
-}
-function closeDialogs(){
- document.querySelectorAll(".overlay").forEach(x=>x.style.display="none");
-}
-function toggleSidebar(){$("sidebar").classList.toggle("open")}
-function openNCERT(){window.open("https://ncert.nic.in/textbook.php","_blank")}
-function toggleSpeech(){
- speechEnabled=!speechEnabled;
- if(!speechEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();
- $("speakerButton").style.color=speechEnabled?"var(--purple)":"var(--muted)";
-}
-function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert("Voice input is not supported in this browser. Try Chrome.");return}
- const rec=new SR();
- rec.lang="en-IN";
- rec.interimResults=false;
- $("micButton").style.color="var(--purple)";
- rec.onresult=e=>{
-  $("prompt").value=e.results[0][0].transcript;
+
+async function sendMessage() {
+  if (busy) return;
+
+  const input = $("prompt");
+  const question = input.value.trim();
+  if (!question) return;
+
+  input.value = "";
+  input.style.height = "auto";
+
+  addMessage("user", question);
+  busy = true;
+  $("sendButton").disabled = true;
+
+  const typing = document.createElement("div");
+  typing.className = "message";
+  typing.id = "typing";
+  typing.innerHTML =
+    '<div class="avatar">PC</div><div class="message-content typing">Thinking...</div>';
+  $("messages").appendChild(typing);
+  $("chatArea").scrollTop = $("chatArea").scrollHeight;
+
+  try {
+    const answer = await createAnswer(question);
+    $("typing")?.remove();
+    addMessage("assistant", answer);
+  } catch (error) {
+    console.error(error);
+    $("typing")?.remove();
+    addMessage("assistant",
+      "I had trouble creating that answer. Please try again.");
+  }
+
+  busy = false;
+  $("sendButton").disabled = false;
   $("prompt").focus();
- };
- rec.onerror=()=>alert("Voice input could not start. Please try again.");
- rec.onend=()=>$("micButton").style.color="";
- rec.start();
-}
-async function readFile(file){
- if(!file)return;
- try{
-  const name=file.name.toLowerCase();
-  if(name.endsWith(".txt")){
-   attachedText=await file.text();
-  }else if(name.endsWith(".pdf")){
-   pdfjsLib.GlobalWorkerOptions.workerSrc=
-   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-   let text="";
-   for(let i=1;i<=Math.min(pdf.numPages,15);i++){
-    const page=await pdf.getPage(i);
-    const data=await page.getTextContent();
-    text+="Page "+i+": "+data.items.map(x=>x.str).join(" ")+"\n";
-   }
-   attachedText=text;
-  }else if(name.endsWith(".docx")){
-   const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-   attachedText=result.value;
-  }else{
-   throw Error("Choose a PDF, TXT or DOCX file.");
-  }
-  $("prompt").value="Please help me understand this document.";
- }catch(e){alert(e.message||"Could not read this document.")}
- $("fileInput").value="";
 }
 
-$("prompt").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();sendMessage();
- }
+$("prompt").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-const saved=prefs();
-if(saved.studentClass)$("classSelect").value=saved.studentClass;
-renderHistory();
-if(chats.length){
- currentChat=chats[0];renderMessages();
-}else{
- currentChat={id:Date.now(),title:"New chat",messages:[]};
- chats.unshift(currentChat);saveChats();
-}
-</script>
-<script>
-document.body.insertAdjacentHTML(
-  "beforeend",
-  "<p id='gpu-check' style='color:white;background:#292435;padding:12px'>Checking AI support...</p>"
-);
+$("prompt").addEventListener("input", event => {
+  event.target.style.height = "auto";
+  event.target.style.height =
+    Math.min(event.target.scrollHeight, 150) + "px";
+});
 
-document.getElementById("gpu-check").textContent =
-  navigator.gpu
-    ? "WebGPU is available. AI test can continue."
-    : "WebGPU is not available in this browser.";
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+
+  recognition.onresult = event => {
+    $("prompt").value =
+      event.results[0][0].transcript;
+    $("prompt").focus();
+  };
+
+  recognition.onerror = () => {
+    alert("Voice input could not start. Please try again.");
+  };
+
+  recognition.start();
+}
+
+$("fileInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  $("fileStatus").textContent = "Reading " + file.name + "...";
+
+  try {
+    const name = file.name.toLowerCase();
+
+    if (name.endsWith(".txt")) {
+      documentText = await file.text();
+    } else if (name.endsWith(".pdf")) {
+      if (!window.pdfjsLib) {
+        await loadPDFLibrary();
+      }
+      const data = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({data}).promise;
+      let output = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        output += content.items.map(item => item.str).join(" ") + "\n";
+      }
+      documentText = output;
+    } else if (name.endsWith(".docx")) {
+      if (!window.mammoth) {
+        await loadDocxLibrary();
+      }
+      const result = await mammoth.extractRawText({
+        arrayBuffer: await file.arrayBuffer()
+      });
+      documentText = result.value;
+    } else {
+      throw new Error("Unsupported file type.");
+    }
+
+    $("fileStatus").textContent =
+      file.name + " attached. Ask a question about it.";
+  } catch (error) {
+    console.error(error);
+    $("fileStatus").textContent =
+      "Could not read this file. Try a TXT, PDF or DOCX document.";
+  }
+
+  event.target.value = "";
+});
+
+function loadPDFLibrary() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    script.onload = () => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      resolve();
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+function loadDocxLibrary() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+function showHistory() {
+  const history = chats.map((chat, index) =>
+    `${index + 1}. ${chat.title}`
+  ).join("\n");
+
+  const choice = prompt(
+    "Chat history:\n" + (history || "No chats yet") +
+    "\n\nEnter a chat number to open it:"
+  );
+
+  if (choice === null) return;
+  const index = Number(choice) - 1;
+
+  if (chats[index]) {
+    currentChat = chats[index];
+    restoreChat();
+  }
+}
+
+function searchChats() {
+  const term = prompt("Search your chats:");
+  if (!term) return;
+
+  const results = chats.filter(chat =>
+    chat.messages.some(message =>
+      message.content.toLowerCase().includes(term.toLowerCase())
+    )
+  );
+
+  alert(results.length
+    ? results.map(chat => chat.title).join("\n")
+    : "No matching chats found.");
+}
+
+function showMemory() {
+  alert("Your chat history is saved locally in this browser. It is not cloud-synced.");
+}
+
+function showPersonalisation() {
+  const name = prompt("What should ProCore call itself in its replies?", "ProCore");
+  if (name !== null) {
+    localStorage.setItem("procore_assistant_name", name);
+    alert("Preference saved on this device.");
+  }
+}
+
+function openNCERT() {
+  window.open("https://ncert.nic.in/textbook.php", "_blank");
+}
+
+function clearHistory() {
+  if (!confirm("Delete all saved chats from this browser?")) return;
+
+  chats = [];
+  currentChat = makeChat();
+  chats.push(currentChat);
+  saveChats();
+  restoreChat();
+}
+
+window.newChat = newChat;
+window.sendMessage = sendMessage;
+window.askSuggestion = askSuggestion;
+window.startVoice = startVoice;
+window.toggleSidebar = toggleSidebar;
+window.showHistory = showHistory;
+window.searchChats = searchChats;
+window.showMemory = showMemory;
+window.showPersonalisation = showPersonalisation;
+window.openNCERT = openNCERT;
+window.clearHistory = clearHistory;
 </script>
 </body>
 </html>
