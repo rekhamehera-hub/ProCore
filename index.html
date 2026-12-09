@@ -3,18 +3,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090c">
 <title>ProCore</title>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
 
 <style>
 :root{
- --bg:#09090c;--panel:#19191f;--panel2:#22222b;
- --line:#353540;--text:#f5f5f7;--muted:#a2a2ae;
- --purple:#927cff;--purple2:#7659ed;
+--bg:#09090c;--panel:#19191f;--panel2:#24242c;
+--line:#363640;--text:#f5f5f7;--muted:#a4a4af;
+--purple:#927cff;--purple2:#7659ed;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
@@ -22,78 +21,78 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app{height:100dvh;display:flex}
-.sidebar{width:270px;background:#111115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;z-index:5;flex-shrink:0}
-.brand{padding:13px 12px 25px;font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1px}
-.brand span,.core{color:var(--purple)}
+.sidebar{width:265px;background:#111115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:15px 12px;flex-shrink:0;z-index:5}
+.brand{display:flex;justify-content:center;align-items:center;padding:10px 8px 22px}
+.brand img{width:100%;max-width:220px;height:auto;display:block;object-fit:contain}
 .sidebtn{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;color:#dddde5;padding:13px;border-radius:10px;text-align:left}
 .sidebtn:hover{background:var(--panel2)}
 .sidebtn svg{color:#b8b8c5}
-.side-label{font-size:11px;letter-spacing:1.5px;color:#777783;padding:24px 13px 8px}
+.side-label{font-size:11px;letter-spacing:1.5px;color:#777783;padding:23px 13px 8px}
 .history{flex:1;overflow:auto}
 .history button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;color:#c9c9d2;padding:11px;border-radius:9px;font-size:13px}
 .history button:hover{background:var(--panel)}
 .side-bottom{border-top:1px solid var(--line);padding-top:10px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100dvh}
-.topbar{height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #24242b;background:#101014}
-.top-left,.top-right{display:flex;align-items:center;gap:13px}
+.topbar{height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #24242b;background:#101014}
+.top-left,.top-right{display:flex;align-items:center;gap:12px}
 .menu-btn,.settings-btn{width:42px;height:42px;display:grid;place-items:center;background:none;border:0;color:white;border-radius:10px}
 .menu-btn:hover,.settings-btn:hover{background:var(--panel)}
-.top-brand{font-size:25px;font-weight:800;letter-spacing:-1px}
-.class-select{background:var(--panel);color:white;border:1px solid #41414c;border-radius:11px;padding:11px;outline:none}
+.top-brand{font-size:24px;font-weight:800;letter-spacing:-1px}
+.core{color:var(--purple)}
+.class-select{background:var(--panel);color:white;border:1px solid #41414c;border-radius:11px;padding:10px;outline:none}
 .class-select option,.dialog select option{background:#222;color:white}
-.content{flex:1;overflow:auto;padding:22px}
+.content{flex:1;overflow:auto;padding:20px}
 .chat-area{width:min(790px,100%);margin:auto;min-height:100%;display:flex;flex-direction:column}
-.welcome{text-align:center;padding:10vh 8px 30px}
-.monogram{width:86px;height:86px;border-radius:25px;background:linear-gradient(145deg,#a18aff,#7051e8);display:grid;place-items:center;margin:0 auto 32px;font-family:Georgia,serif;font-size:48px;font-weight:bold;color:white;box-shadow:0 8px 35px #7659ed35}
-.welcome h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 auto 17px;letter-spacing:-1px}
-.welcome p{color:var(--muted);font-size:16px;line-height:1.6;margin:0 auto 38px;max-width:590px}
-.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-.suggestion{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);color:#eee;border-radius:16px;padding:18px;text-align:left;min-height:70px}
+.welcome{text-align:center;padding:9vh 8px 28px}
+.monogram{width:78px;height:78px;border-radius:23px;background:linear-gradient(145deg,#a18aff,#7051e8);display:grid;place-items:center;margin:0 auto 27px;font-family:Georgia,serif;font-size:42px;font-weight:bold;color:white}
+.welcome h1{font-size:clamp(30px,5vw,43px);line-height:1.2;margin:0 auto 15px;letter-spacing:-1px}
+.welcome p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto 32px;max-width:580px}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:11px;text-align:left}
+.suggestion{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);color:#eee;border-radius:15px;padding:17px;text-align:left;min-height:65px}
 .suggestion:hover{border-color:var(--purple)}
 .suggestion svg{color:var(--purple);flex-shrink:0}
-.messages{display:flex;flex-direction:column;gap:19px;padding:15px 0 30px}
-.message{max-width:92%;padding:15px 18px;border-radius:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.messages{display:flex;flex-direction:column;gap:16px;padding:15px 0 30px}
+.message{max-width:92%;padding:14px 17px;border-radius:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .message.user{align-self:flex-end;background:#292435;border:1px solid #443b5c}
 .message.assistant{align-self:flex-start;background:#17171d;border:1px solid #303039}
 .message a{color:#b4a3ff}
-.message .source{display:block;color:#b7a7ff;margin-top:12px;font-size:13px}
-.composer-area{flex-shrink:0;padding:10px 20px 15px;background:var(--bg)}
-.composer{width:min(790px,100%);margin:auto;background:#202027;border:1px solid #41414b;border-radius:25px;padding:13px 15px 11px}
-#prompt{width:100%;min-height:52px;max-height:145px;resize:none;border:0;outline:0;background:transparent;color:white;padding:8px;font-size:16px;line-height:1.5}
+.composer-area{flex-shrink:0;padding:9px 18px 13px;background:var(--bg)}
+.composer{width:min(790px,100%);margin:auto;background:#202027;border:1px solid #41414b;border-radius:23px;padding:11px 13px}
+#prompt{width:100%;min-height:48px;max-height:130px;resize:none;border:0;outline:0;background:transparent;color:white;padding:8px;font-size:16px;line-height:1.5}
 #prompt::placeholder{color:#aaaab3}
-.composer-tools{display:flex;align-items:center;gap:8px;padding:0 4px}
-.tool{width:43px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#dedee7;border-radius:10px}
+.composer-tools{display:flex;align-items:center;gap:7px;padding:0 3px}
+.tool{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#dedee7;border-radius:10px}
 .tool:hover{background:#33333d;color:var(--purple)}
-.send{margin-left:auto;width:47px;height:47px;border:0;border-radius:50%;display:grid;place-items:center;background:white;color:#101014}
+.send{margin-left:auto;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:white;color:#101014}
 .send:hover{background:var(--purple);color:white}
-.send svg{width:25px;height:25px;stroke-width:2.2}
-.footer-note{text-align:center;color:#858590;font-size:12px;padding-top:12px}
+.send svg{width:24px;height:24px;stroke-width:2.2}
+.footer-note{text-align:center;color:#858590;font-size:12px;padding-top:11px}
 .hidden-file{display:none}
 .overlay{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:15px}
 .dialog{width:min(460px,100%);max-height:88dvh;overflow:auto;background:#19191f;border:1px solid #3b3b46;border-radius:18px;padding:22px}
 .dialog h2{margin:0 0 8px;font-size:22px}
 .dialog p{color:var(--muted);font-size:13px;line-height:1.5}
-.dialog label{display:block;color:#c5c5cf;font-size:13px;margin:16px 0 7px}
+.dialog label{display:block;color:#c5c5cf;font-size:13px;margin:15px 0 7px}
 .dialog input,.dialog textarea,.dialog select{width:100%;background:#24242c;color:white;border:1px solid #44444f;border-radius:10px;padding:12px;outline:none}
 .dialog textarea{resize:vertical}
 .action{background:var(--purple2);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;margin-top:15px}
 .cancel{background:#303039;margin-left:7px}
 @media(max-width:700px){
- .sidebar{position:fixed;left:-280px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 35px #0008}
- .sidebar.open{left:0}
- .topbar{height:66px;padding:0 11px}
- .top-brand{font-size:22px}
- .top-left,.top-right{gap:7px}
- .class-select{max-width:112px;padding:9px 6px;font-size:13px}
- .content{padding:12px}
- .welcome{padding:9vh 3px 24px}
- .welcome h1{font-size:33px}
- .welcome p{font-size:14px;margin-bottom:30px}
- .suggestions{grid-template-columns:1fr;gap:9px}
- .suggestion{min-height:62px;padding:14px;font-size:14px}
- .composer-area{padding:7px 10px 10px}
- .composer{border-radius:22px;padding:10px}
- .message{max-width:97%}
+.sidebar{position:fixed;left:-280px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 35px #0008}
+.sidebar.open{left:0}
+.topbar{height:64px;padding:0 10px}
+.top-brand{font-size:21px}
+.top-left,.top-right{gap:6px}
+.class-select{max-width:110px;padding:9px 5px;font-size:13px}
+.content{padding:12px}
+.welcome{padding:8vh 3px 22px}
+.welcome h1{font-size:32px}
+.welcome p{font-size:14px;margin-bottom:25px}
+.suggestions{grid-template-columns:1fr;gap:9px}
+.suggestion{min-height:58px;padding:13px;font-size:14px}
+.composer-area{padding:7px 9px 9px}
+.composer{border-radius:21px;padding:9px}
+.message{max-width:97%}
 }
 </style>
 </head>
@@ -102,12 +101,13 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
- <div class="brand">Pro<span>Core</span></div>
+ <div class="brand">
+  <img src="./procore-logo.png" alt="PC ProCore">
+ </div>
 
  <button class="sidebtn" onclick="newChat()">
   <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat
  </button>
-
  <button class="sidebtn" onclick="openSearch()">
   <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Search chats
  </button>
@@ -136,7 +136,6 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   </button>
   <div class="top-brand">Pro<span class="core">Core</span></div>
  </div>
-
  <div class="top-right">
   <select class="class-select" id="classSelect" onchange="saveClass()">
    <option value="">Class</option>
@@ -146,7 +145,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <option>Class 10</option><option>Class 11</option><option>Class 12</option>
   </select>
   <button class="settings-btn" onclick="openPersonalisation()" aria-label="Settings">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>
   </button>
  </div>
 </header>
@@ -157,7 +156,6 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <div class="monogram">PC</div>
    <h1>What can I help you with?</h1>
    <p>Your learning companion. Ask questions, explore ideas and discover knowledge.</p>
-
    <div class="suggestions">
     <button class="suggestion" onclick="quickAsk('Explain a science topic in simple English.')">
      <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7c3-1 5 0 7 3 2-3 4-4 7-3M5 17c3 1 5 0 7-3 2 3 4 4 7 3"/></svg>Explain a science topic
@@ -168,7 +166,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <button class="suggestion" onclick="quickAsk('Help me revise a chapter.')">
      <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Revise a chapter
     </button>
-    <button class="suggestion" onclick="quickAsk('Create a practice quiz for my class.')">
+    <button class="suggestion" onclick="quickAsk('Give me a practice quiz.')">
      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.3 1-2 1.4-2 3M12 17h.01"/></svg>Practice questions
     </button>
    </div>
@@ -181,17 +179,16 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  <div class="composer">
   <textarea id="prompt" rows="1" placeholder="Ask ProCore anything..."></textarea>
   <div class="composer-tools">
-
    <button class="tool" onclick="$('fileInput').click()" aria-label="Attach document">
     <svg viewBox="0 0 24 24"><path d="M8 12.5 15.5 5a4 4 0 0 1 5.7 5.7l-9.1 9.1a6 6 0 0 1-8.5-8.5l9-9"/></svg>
    </button>
-
    <input class="hidden-file" id="fileInput" type="file" accept=".txt,.pdf,.docx" onchange="readFile(this.files[0])">
 
-   <button class="tool" id="speakerButton" onclick="toggleSpeech()" aria-label="Toggle spoken answers">
+   <button class="tool" id="speakerButton" onclick="toggleSpeech()" aria-label="Spoken answers">
     <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
    </button>
 
+   <!-- MICROPHONE IS IMMEDIATELY LEFT OF SEND -->
    <button class="tool" id="micButton" onclick="startVoice()" aria-label="Voice input">
     <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
    </button>
@@ -226,9 +223,9 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <option>Humanities</option>
   </select>
   <label>Explanation style</label>
-  <textarea id="settingStyle" rows="3" placeholder="Example: Simple English, step by step."></textarea>
+  <textarea id="settingStyle" rows="3" placeholder="Simple English, step by step..."></textarea>
   <label>Saved memory</label>
-  <textarea id="settingMemory" rows="3" placeholder="Learning preferences and useful information."></textarea>
+  <textarea id="settingMemory" rows="3" placeholder="Learning preferences..."></textarea>
   <button class="action" onclick="savePersonalisation()">Save changes</button>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
  </div>
@@ -237,7 +234,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="overlay" id="memoryOverlay" onclick="if(event.target===this)closeDialogs()">
  <div class="dialog">
   <h2>Saved memory</h2>
-  <p>Stored locally in this browser.</p>
+  <p>Stored in this browser on this device.</p>
   <div id="memoryDisplay" style="white-space:pre-wrap;line-height:1.7;margin-top:15px"></div>
   <button class="action" onclick="closeDialogs();openPersonalisation()">Edit memory</button>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
@@ -247,7 +244,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="overlay" id="searchOverlay" onclick="if(event.target===this)closeDialogs()">
  <div class="dialog">
   <h2>Search chats</h2>
-  <input id="searchInput" placeholder="Search your conversations..." oninput="showSearchResults()">
+  <input id="searchInput" placeholder="Search conversations..." oninput="showSearchResults()">
   <div id="searchResults" style="margin-top:15px"></div>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
  </div>
@@ -267,7 +264,7 @@ function prefs(){
 }
 function saveChats(){
  try{localStorage.setItem("procore_chats",JSON.stringify(chats))}
- catch{alert("Browser storage is full. Consider deleting old chats.")}
+ catch{alert("Browser storage is full.")}
  renderHistory();
 }
 function saveClass(){
@@ -286,10 +283,7 @@ function renderHistory(){
  chats.forEach(c=>{
   const b=document.createElement("button");
   b.textContent=c.title||"New chat";
-  b.onclick=()=>{
-   currentChat=c;renderMessages();
-   $("sidebar").classList.remove("open");
-  };
+  b.onclick=()=>{currentChat=c;renderMessages();$("sidebar").classList.remove("open")};
   $("history").appendChild(b);
  });
 }
@@ -313,161 +307,163 @@ function addBubble(role,text,save=true){
 }
 function quickAsk(t){$("prompt").value=t;sendMessage()}
 
-/* WIKIPEDIA LIVE SEARCH */
-async function wikipediaSearch(question){
- const clean=question
-  .replace(/^(please |can you |could you |tell me |explain |what is |who is |define |describe |search for )/i,"")
-  .replace(/\?+$/,"")
-  .trim();
+/* Short conversational replies first */
+function conversationalReply(q){
+ const s=q.trim().toLowerCase().replace(/[.!?]+$/,"");
 
- if(!clean)return [];
+ if(/^(hi|hello|hey|hii|good morning|good afternoon|good evening)$/.test(s))
+  return "Hey! How can I help you today?";
 
+ if(/^(how are you|how r u|how are you doing)$/.test(s))
+  return "I'm ready to help! What would you like to talk about?";
+
+ if(/^(thanks|thank you|thx)$/.test(s))
+  return "You're welcome!";
+
+ if(/^(bye|goodbye|see you)$/.test(s))
+  return "See you! Have a great day.";
+
+ if(/^(who are you|what are you)$/.test(s))
+  return "I'm ProCore, your learning assistant. I can help with study questions and look up information on Wikipedia.";
+
+ if(/^(what can you do|help)$/.test(s))
+  return "I can help you explore topics, look up information, practise school subjects and read uploaded documents. What would you like to try?";
+
+ return null;
+}
+
+/* Basic built-in study help */
+function studyReply(q){
+ const s=q.toLowerCase();
+
+ if(/photosynthesis/.test(s))
+  return "Photosynthesis is how green plants make food using sunlight, water and carbon dioxide. It takes place mainly in the leaves. Oxygen is released during the process.";
+
+ if(/gravity/.test(s))
+  return "Gravity is the force that attracts objects with mass towards each other. Earth's gravity pulls objects towards the ground.";
+
+ if(/fraction/.test(s))
+  return "A fraction shows part of a whole. It has a numerator on top and a denominator at the bottom. For example, 1/2 means one of two equal parts.";
+
+ if(/evaporation/.test(s))
+  return "Evaporation is the process in which a liquid changes into vapour from its surface.";
+
+ if(/quiz|practice questions/.test(s))
+  return "Let's practise! Tell me your class, subject and chapter, and I can help you make practice questions.";
+
+ if(/revise|revision/.test(s))
+  return "Sure! Which chapter would you like to revise?";
+
+ return null;
+}
+
+async function wikipediaSearch(q){
  const url="https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="
-  +encodeURIComponent(clean)
-  +"&format=json&origin=*&srlimit=3";
-
+ +encodeURIComponent(q)+"&format=json&origin=*&srlimit=2";
  const response=await fetch(url);
- if(!response.ok)throw Error("Wikipedia search is temporarily unavailable.");
-
+ if(!response.ok)throw Error("Wikipedia is unavailable.");
  const data=await response.json();
  const results=data.query?.search||[];
  if(!results.length)return [];
-
  const ids=results.map(x=>x.pageid).join("|");
- const detailURL="https://en.wikipedia.org/w/api.php?action=query&pageids="
-  +ids+"&prop=extracts&exintro=1&explaintext=1&format=json&origin=*";
-
- const detailResponse=await fetch(detailURL);
- if(!detailResponse.ok)throw Error("Could not load Wikipedia articles.");
-
- const details=await detailResponse.json();
- return results.map(item=>{
-  const page=details.query.pages[item.pageid]||{};
-  return {
-   title:item.title,
-   extract:(page.extract||item.snippet||"").replace(/<[^>]*>/g,""),
-   url:"https://en.wikipedia.org/?curid="+item.pageid
-  };
- });
+ const detail=await fetch("https://en.wikipedia.org/w/api.php?action=query&pageids="
+ +ids+"&prop=extracts&exintro=1&explaintext=1&format=json&origin=*");
+ if(!detail.ok)throw Error("Could not load article.");
+ const info=await detail.json();
+ return results.map(x=>({
+  title:x.title,
+  extract:(info.query.pages[x.pageid]?.extract||"").slice(0,650),
+  url:"https://en.wikipedia.org/?curid="+x.pageid
+ }));
 }
 
-/* BASIC BUILT-IN LEARNING HELP */
-function calculateMath(text){
- const cleaned=text.replace(/,/g,"").trim();
- if(!/^[\d\s()+\-*/.%^]+$/.test(cleaned))return null;
- if(!/[\d][+\-*/^%]/.test(cleaned))return null;
- if(!/^[\d\s()+\-*/.%^]+$/.test(cleaned))return null;
+function calculate(q){
+ const s=q.replace(/,/g,"").trim();
+ if(!/^[\d\s()+\-*/.%]+$/.test(s)||!/[+\-*/%]/.test(s))return null;
  try{
-  const expression=cleaned.replace(/\^/g,"**");
-  if(!/^[\d\s()+\-*/.%]+$/.test(expression))return null;
-  const answer=Function('"use strict";return ('+expression+')')();
-  if(typeof answer==="number"&&Number.isFinite(answer))
-   return "The answer is "+answer+".";
+  const result=Function('"use strict";return ('+s+')')();
+  if(Number.isFinite(result))return "The answer is "+result+".";
  }catch{}
  return null;
 }
-function localStudyAnswer(question){
- const q=question.toLowerCase();
- const math=calculateMath(question);
- if(math)return math;
 
- if(q.includes("hello")||q.includes("hi ")||q==="hi")
-  return "Hello! I'm ProCore. Ask me a question, choose your class, or upload a document and I'll help you study.";
+async function createAnswer(q,doc){
+ const greeting=conversationalReply(q);
+ if(greeting&&!doc)return greeting;
 
- if(q.includes("photosynthesis"))
-  return "Photosynthesis is the process by which green plants make their own food using sunlight, water and carbon dioxide. Chlorophyll in leaves absorbs sunlight. Oxygen is released during this process.";
+ const local=studyReply(q);
+ const math=calculate(q);
+ if(math&&!doc)return math;
 
- if(q.includes("gravity"))
-  return "Gravity is the force of attraction between objects that have mass. Earth's gravity pulls objects towards its centre. It is why objects fall when dropped.";
-
- if(q.includes("fraction"))
-  return "A fraction represents a part of a whole. It has a numerator (top number) and denominator (bottom number). For example, 1/2 means one out of two equal parts.";
-
- if(q.includes("evaporation"))
-  return "Evaporation is the process in which a liquid changes into vapour from its surface. Heat can increase the rate of evaporation.";
-
- if(q.includes("quiz")||q.includes("practice questions"))
-  return "Here is a quick practice question:\n\n1. Explain one important idea from your current chapter.\n2. Give one real-life example.\n3. Write a short definition of the main term.\n\nTell me your chapter and I can help you practise that topic.";
-
- if(q.includes("revise"))
-  return "I can help you revise. Tell me the chapter name and your class, and I'll help organise the important concepts, definitions and practice questions.";
-
- return null;
-}
-
-function buildAnswer(question,articles,documentText){
  let answer="";
- const local=localStudyAnswer(question);
+ if(local)answer=local;
+
+ if(doc){
+  answer+=(answer?"\n\n":"")+"I've read the document. Here's an extract:\n\n"+doc.slice(0,2200);
+  if(doc.length>2200)answer+="\n\nThe document is longer than this preview.";
+ }
+
+ /* Only search Wikipedia when the question needs factual information */
+ const shouldSearch=q&&q.length>3&&!/^(thanks|thank you|bye|goodbye|hello|hi|hey)$/i.test(q.trim());
+
+ if(shouldSearch){
+  const articles=await wikipediaSearch(q);
+  if(articles.length){
+   if(answer)answer+="\n\n";
+   answer+="I found this information:\n\n";
+   articles.forEach((a,i)=>{
+    answer+=(i+1)+". "+a.title+"\n"+(a.extract||"Open the article for details.")+
+    "\n"+a.url+"\n\n";
+   });
+  }else if(!answer){
+   answer="I couldn't find a matching Wikipedia article. Could you try asking in a different way?";
+  }
+ }
+
+ if(!answer)answer="Tell me a little more about what you'd like to know, and I'll try to help.";
+
  const p=prefs();
-
- if(local)answer+=local+"\n\n";
-
- if(documentText){
-  answer+="DOCUMENT INFORMATION\n";
-  answer+="I extracted text from your uploaded document. Here is an excerpt to use in our discussion:\n\n";
-  answer+=documentText.slice(0,5000);
-  if(documentText.length>5000)answer+="\n\n[The document is longer than this preview.]";
-  answer+="\n\n";
- }
-
- if(articles.length){
-  answer+="WIKIPEDIA SEARCH RESULTS\n\n";
-  articles.forEach((a,i)=>{
-   answer+=(i+1)+". "+a.title+"\n";
-   answer+=(a.extract||"No article summary was available.").slice(0,1800)+"\n";
-   answer+="Article: "+a.url+"\n\n";
-  });
-  answer+="These are Wikipedia search results, not a complete textbook answer. Check the linked articles for more detail.";
- }else if(!local&&!documentText){
-  answer+="I couldn't find a useful Wikipedia article for that exact question. Try a more specific search phrase, or tell me the chapter and topic you're studying.";
- }
-
- if(p.style)answer+="\n\nYour preferred explanation style: "+p.style;
- return answer.trim();
+ if(p.style&&q&&!greeting)answer+="\n\nI'll keep your preference in mind: "+p.style;
+ return answer;
 }
 
 async function sendMessage(){
  if(busy)return;
- const text=$("prompt").value.trim();
- if(!text&&!attachedText)return;
+ const q=$("prompt").value.trim();
+ if(!q&&!attachedText)return;
  if(!currentChat)newChat();
 
  $("prompt").value="";
  $("welcome").style.display="none";
-
- if(currentChat.messages.length===0)
-  currentChat.title=(text||"Document chat").slice(0,38);
+ if(currentChat.messages.length===0)currentChat.title=(q||"Document chat").slice(0,36);
 
  const doc=attachedText;
  attachedText="";
- addBubble("user",text+(doc?"\n[Document attached]":""));
+ addBubble("user",q+(doc?"\n[Document attached]":""));
 
  busy=true;
- $("sendButton").style.opacity=".5";
- const loading=addBubble("assistant","Searching Wikipedia and preparing your answer...",false);
+ $("sendButton").disabled=true;
+ const loading=addBubble("assistant","One moment...",false);
 
  try{
-  const articles=text?await wikipediaSearch(text):[];
-  const answer=buildAnswer(text,articles,doc);
-  loading.textContent=answer||"I couldn't prepare an answer. Please try again.";
-
-  currentChat.messages.push({role:"assistant",text:loading.textContent});
+  const answer=await createAnswer(q,doc);
+  loading.textContent=answer;
+  currentChat.messages.push({role:"assistant",text:answer});
   saveChats();
 
   if(speechEnabled&&"speechSynthesis" in window){
    speechSynthesis.cancel();
-   const spoken=loading.textContent.slice(0,3500);
-   const u=new SpeechSynthesisUtterance(spoken);
+   const u=new SpeechSynthesisUtterance(answer.slice(0,1800));
    u.lang="en-IN";
    speechSynthesis.speak(u);
   }
- }catch(error){
-  loading.textContent="I couldn't connect to Wikipedia right now. Please check your internet connection and try again.\n\n"+error.message;
+ }catch(e){
+  loading.textContent="I couldn't connect to Wikipedia. Please check your internet connection and try again.";
   currentChat.messages.push({role:"assistant",text:loading.textContent});
   saveChats();
  }finally{
   busy=false;
-  $("sendButton").style.opacity="1";
+  $("sendButton").disabled=false;
   $("content").scrollTop=$("content").scrollHeight;
  }
 }
@@ -493,8 +489,7 @@ function savePersonalisation(){
 }
 function openMemory(){
  const p=prefs();
- $("memoryDisplay").textContent=
- "Class: "+(p.studentClass||"Not selected")+
+ $("memoryDisplay").textContent="Class: "+(p.studentClass||"Not selected")+
  "\nSubject: "+(p.subject||"Not selected")+
  "\nExplanation style: "+(p.style||"Not set")+
  "\n\nSaved information:\n"+(p.memory||"No saved memory.");
@@ -508,10 +503,8 @@ function openSearch(){
 function showSearchResults(){
  const q=$("searchInput").value.toLowerCase().trim();
  const box=$("searchResults");box.innerHTML="";
- const found=chats.filter(c=>
-  (c.title||"").toLowerCase().includes(q)||
-  c.messages.some(m=>m.text.toLowerCase().includes(q))
- );
+ const found=chats.filter(c=>(c.title||"").toLowerCase().includes(q)||
+ c.messages.some(m=>m.text.toLowerCase().includes(q)));
  found.forEach(c=>{
   const b=document.createElement("button");
   b.className="sidebtn";b.textContent=c.title||"New chat";
@@ -527,24 +520,21 @@ function toggleSidebar(){$("sidebar").classList.toggle("open")}
 function openNCERT(){window.open("https://ncert.nic.in/textbook.php","_blank")}
 function toggleSpeech(){
  speechEnabled=!speechEnabled;
- if(!speechEnabled&&"speechSynthesis" in window)speechSynthesis.cancel();
+ if(!speechEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();
  $("speakerButton").style.color=speechEnabled?"var(--purple)":"var(--muted)";
 }
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert("Voice input is not supported in this browser.");return}
+ if(!SR){alert("Voice input is not supported in this browser. Try Chrome.");return}
  const rec=new SR();
  rec.lang="en-IN";
  rec.interimResults=false;
  $("micButton").style.color="var(--purple)";
  rec.onresult=e=>{
   $("prompt").value=e.results[0][0].transcript;
-  $("micButton").style.color="";
+  $("prompt").focus();
  };
- rec.onerror=()=>{
-  $("micButton").style.color="";
-  alert("Voice input could not start. Try again.");
- };
+ rec.onerror=()=>alert("Voice input could not start. Please try again.");
  rec.onend=()=>$("micButton").style.color="";
  rec.start();
 }
@@ -552,33 +542,27 @@ async function readFile(file){
  if(!file)return;
  try{
   const name=file.name.toLowerCase();
-
   if(name.endsWith(".txt")){
    attachedText=await file.text();
   }else if(name.endsWith(".pdf")){
-   if(!window.pdfjsLib)throw Error("PDF reader unavailable.");
    pdfjsLib.GlobalWorkerOptions.workerSrc=
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-   let content="";
-   for(let i=1;i<=Math.min(pdf.numPages,20);i++){
+   let text="";
+   for(let i=1;i<=Math.min(pdf.numPages,15);i++){
     const page=await pdf.getPage(i);
     const data=await page.getTextContent();
-    content+="Page "+i+": "+data.items.map(x=>x.str).join(" ")+"\n";
+    text+="Page "+i+": "+data.items.map(x=>x.str).join(" ")+"\n";
    }
-   attachedText=content;
+   attachedText=text;
   }else if(name.endsWith(".docx")){
-   if(!window.mammoth)throw Error("Word document reader unavailable.");
    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
    attachedText=result.value;
   }else{
-   throw Error("Please choose a PDF, TXT or DOCX document.");
+   throw Error("Choose a PDF, TXT or DOCX file.");
   }
-
-  $("prompt").value="Please help me understand the document I uploaded.";
- }catch(e){
-  alert(e.message||"Could not read the document.");
- }
+  $("prompt").value="Please help me understand this document.";
+ }catch(e){alert(e.message||"Could not read this document.")}
  $("fileInput").value="";
 }
 
@@ -591,14 +575,11 @@ $("prompt").addEventListener("keydown",e=>{
 const saved=prefs();
 if(saved.studentClass)$("classSelect").value=saved.studentClass;
 renderHistory();
-
 if(chats.length){
- currentChat=chats[0];
- renderMessages();
+ currentChat=chats[0];renderMessages();
 }else{
  currentChat={id:Date.now(),title:"New chat",messages:[]};
- chats.unshift(currentChat);
- saveChats();
+ chats.unshift(currentChat);saveChats();
 }
 </script>
 </body>
