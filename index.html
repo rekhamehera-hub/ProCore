@@ -4,103 +4,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="theme-color" content="#09090c">
 <title>ProCore</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
+
 <style>
-:root{--bg:#0b0b0e;--panel:#1d1d23;--panel2:#25252d;--text:#f5f5f7;--muted:#a1a1ad;--line:#35353f;--purple:#927cff;--purple2:#7559ed}
+:root{
+ --bg:#09090c;--panel:#19191f;--panel2:#22222b;
+ --line:#353540;--text:#f5f5f7;--muted:#a2a2ae;
+ --purple:#927cff;--purple2:#7659ed;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;height:100dvh;overflow:hidden}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app{height:100dvh;display:flex}
-.sidebar{width:275px;flex-shrink:0;background:#111115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 13px;gap:9px;z-index:5}
-.brand{font-size:27px;font-weight:800;letter-spacing:-1.2px;padding:12px 13px 22px}
-.core{color:var(--purple)}
-.sidebtn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:0;background:transparent;color:#dedee5;padding:13px 14px;border-radius:11px}
-.sidebtn:hover,.sidebtn.active{background:var(--panel2);color:white}
-.sidebtn svg{width:19px;height:19px;color:#b9b9c5}
-.side-label{font-size:11px;letter-spacing:1.3px;color:#777783;padding:22px 13px 8px}
-.history{overflow:auto;flex:1}
-.history button{display:block;width:100%;border:0;background:transparent;color:#c9c9d2;text-align:left;padding:11px 13px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.sidebar{width:270px;background:#111115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;z-index:5;flex-shrink:0}
+.brand{padding:13px 12px 25px;font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1px}
+.brand span,.core{color:var(--purple)}
+.sidebtn{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;color:#dddde5;padding:13px;border-radius:10px;text-align:left}
+.sidebtn:hover{background:var(--panel2)}
+.sidebtn svg{color:#b8b8c5}
+.side-label{font-size:11px;letter-spacing:1.5px;color:#777783;padding:24px 13px 8px}
+.history{flex:1;overflow:auto}
+.history button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;color:#c9c9d2;padding:11px;border-radius:9px;font-size:13px}
 .history button:hover{background:var(--panel)}
 .side-bottom{border-top:1px solid var(--line);padding-top:10px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100dvh}
-.topbar{height:78px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #24242b;background:#101014}
-.top-left,.top-right{display:flex;align-items:center;gap:15px}
-.menu-btn,.settings-btn{border:0;background:transparent;color:#eee;display:grid;place-items:center;width:42px;height:42px;border-radius:10px}
+.topbar{height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #24242b;background:#101014}
+.top-left,.top-right{display:flex;align-items:center;gap:13px}
+.menu-btn,.settings-btn{width:42px;height:42px;display:grid;place-items:center;background:none;border:0;color:white;border-radius:10px}
 .menu-btn:hover,.settings-btn:hover{background:var(--panel)}
-.top-brand{font-size:27px;font-weight:800;letter-spacing:-1.2px}
-.class-select{color:white;background:var(--panel);border:1px solid #41414c;border-radius:12px;padding:12px 15px;outline:none;font-weight:600;font-size:16px}
-.class-select option{background:#202027;color:white}
-.content{flex:1;overflow:auto;padding:25px 22px 15px}
-.chat-area{width:min(790px,100%);margin:0 auto;min-height:100%;display:flex;flex-direction:column}
-.welcome{text-align:center;padding:12vh 10px 35px}
-.welcome h1{font-size:clamp(30px,5vw,47px);line-height:1.18;margin:0 auto 20px;max-width:680px;letter-spacing:-1.4px}
-.welcome p{color:var(--muted);font-size:17px;line-height:1.6;margin:0 auto 45px;max-width:600px}
-.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:13px;text-align:left}
-.suggestion{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:var(--panel);color:#e9e9ee;border-radius:17px;padding:19px 17px;min-height:76px;font-size:16px}
-.suggestion:hover{border-color:var(--purple);background:#24222d}
+.top-brand{font-size:25px;font-weight:800;letter-spacing:-1px}
+.class-select{background:var(--panel);color:white;border:1px solid #41414c;border-radius:11px;padding:11px;outline:none}
+.class-select option,.dialog select option{background:#222;color:white}
+.content{flex:1;overflow:auto;padding:22px}
+.chat-area{width:min(790px,100%);margin:auto;min-height:100%;display:flex;flex-direction:column}
+.welcome{text-align:center;padding:10vh 8px 30px}
+.monogram{width:86px;height:86px;border-radius:25px;background:linear-gradient(145deg,#a18aff,#7051e8);display:grid;place-items:center;margin:0 auto 32px;font-family:Georgia,serif;font-size:48px;font-weight:bold;color:white;box-shadow:0 8px 35px #7659ed35}
+.welcome h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 auto 17px;letter-spacing:-1px}
+.welcome p{color:var(--muted);font-size:16px;line-height:1.6;margin:0 auto 38px;max-width:590px}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.suggestion{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);color:#eee;border-radius:16px;padding:18px;text-align:left;min-height:70px}
+.suggestion:hover{border-color:var(--purple)}
 .suggestion svg{color:var(--purple);flex-shrink:0}
-.messages{display:flex;flex-direction:column;gap:22px;padding:18px 0 35px}
-.message{max-width:90%;padding:15px 18px;border-radius:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.messages{display:flex;flex-direction:column;gap:19px;padding:15px 0 30px}
+.message{max-width:92%;padding:15px 18px;border-radius:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .message.user{align-self:flex-end;background:#292435;border:1px solid #443b5c}
 .message.assistant{align-self:flex-start;background:#17171d;border:1px solid #303039}
-.message.error{border-color:#8e4545}
-.composer-area{flex-shrink:0;padding:13px 22px 18px;background:var(--bg)}
-.composer{width:min(790px,100%);margin:auto;background:#202027;border:1px solid #41414b;border-radius:27px;padding:15px 16px 12px;box-shadow:0 8px 30px #0003}
-#prompt{display:block;width:100%;min-height:55px;max-height:160px;resize:none;border:0;outline:0;background:transparent;color:white;padding:8px 10px 13px;font-size:17px;line-height:1.5}
+.message a{color:#b4a3ff}
+.message .source{display:block;color:#b7a7ff;margin-top:12px;font-size:13px}
+.composer-area{flex-shrink:0;padding:10px 20px 15px;background:var(--bg)}
+.composer{width:min(790px,100%);margin:auto;background:#202027;border:1px solid #41414b;border-radius:25px;padding:13px 15px 11px}
+#prompt{width:100%;min-height:52px;max-height:145px;resize:none;border:0;outline:0;background:transparent;color:white;padding:8px;font-size:16px;line-height:1.5}
 #prompt::placeholder{color:#aaaab3}
-.composer-tools{display:flex;align-items:center;gap:9px;padding:0 4px}
-.tool{width:43px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#dedee7;border-radius:11px}
+.composer-tools{display:flex;align-items:center;gap:8px;padding:0 4px}
+.tool{width:43px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#dedee7;border-radius:10px}
 .tool:hover{background:#33333d;color:var(--purple)}
-.send{margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:white;color:#101014}
+.send{margin-left:auto;width:47px;height:47px;border:0;border-radius:50%;display:grid;place-items:center;background:white;color:#101014}
 .send:hover{background:var(--purple);color:white}
 .send svg{width:25px;height:25px;stroke-width:2.2}
-.footer-note{text-align:center;color:#858590;font-size:12px;padding:13px 5px 0}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:16px}
-.dialog{width:min(460px,100%);max-height:88dvh;overflow:auto;background:#19191f;border:1px solid #3b3b46;border-radius:19px;padding:23px}
-.dialog h2{font-size:22px;margin:0 0 8px}
+.footer-note{text-align:center;color:#858590;font-size:12px;padding-top:12px}
+.hidden-file{display:none}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:15px}
+.dialog{width:min(460px,100%);max-height:88dvh;overflow:auto;background:#19191f;border:1px solid #3b3b46;border-radius:18px;padding:22px}
+.dialog h2{margin:0 0 8px;font-size:22px}
 .dialog p{color:var(--muted);font-size:13px;line-height:1.5}
-.dialog label{display:block;color:#c5c5cf;font-size:13px;margin:17px 0 7px}
+.dialog label{display:block;color:#c5c5cf;font-size:13px;margin:16px 0 7px}
 .dialog input,.dialog textarea,.dialog select{width:100%;background:#24242c;color:white;border:1px solid #44444f;border-radius:10px;padding:12px;outline:none}
 .dialog textarea{resize:vertical}
-.action{background:var(--purple2);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:600;margin-top:16px}
-.cancel{background:#303039;color:white;border:1px solid #484852;margin-left:8px}
-.hidden-file{display:none}
+.action{background:var(--purple2);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;margin-top:15px}
+.cancel{background:#303039;margin-left:7px}
 @media(max-width:700px){
- .sidebar{position:fixed;left:-290px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 35px #0008}
+ .sidebar{position:fixed;left:-280px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 35px #0008}
  .sidebar.open{left:0}
- .topbar{height:68px;padding:0 12px}
- .top-brand{font-size:23px}
- .top-left,.top-right{gap:8px}
- .class-select{padding:10px 8px;font-size:14px;max-width:125px}
- .content{padding:12px 13px}
- .welcome{padding:11vh 3px 25px}
- .welcome h1{font-size:34px}
- .welcome p{font-size:15px;margin-bottom:34px}
- .suggestions{grid-template-columns:1fr;gap:10px}
- .suggestion{min-height:65px;padding:15px;font-size:15px}
- .composer-area{padding:8px 12px 12px}
- .composer{border-radius:23px;padding:11px}
- #prompt{font-size:16px}
- .message{max-width:96%}
+ .topbar{height:66px;padding:0 11px}
+ .top-brand{font-size:22px}
+ .top-left,.top-right{gap:7px}
+ .class-select{max-width:112px;padding:9px 6px;font-size:13px}
+ .content{padding:12px}
+ .welcome{padding:9vh 3px 24px}
+ .welcome h1{font-size:33px}
+ .welcome p{font-size:14px;margin-bottom:30px}
+ .suggestions{grid-template-columns:1fr;gap:9px}
+ .suggestion{min-height:62px;padding:14px;font-size:14px}
+ .composer-area{padding:7px 10px 10px}
+ .composer{border-radius:22px;padding:10px}
+ .message{max-width:97%}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
- <div class="brand">Pro<span class="core">Core</span></div>
+ <div class="brand">Pro<span>Core</span></div>
+
  <button class="sidebtn" onclick="newChat()">
   <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat
  </button>
- <button class="sidebtn" onclick="searchChats()">
+
+ <button class="sidebtn" onclick="openSearch()">
   <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Search chats
  </button>
+
  <div class="side-label">CHAT HISTORY</div>
  <div class="history" id="history"></div>
+
  <div class="side-bottom">
   <button class="sidebtn" onclick="openMemory()">
    <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9c.9.7 1.5 1.5 1.5 2.6h4c0-1.1.6-1.9 1.5-2.6A6 6 0 0 0 12 3Z"/><path d="M10 20h4M10 17h4"/></svg>Saved memory
@@ -117,16 +131,22 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <main class="main">
 <header class="topbar">
  <div class="top-left">
-  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+   <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
   <div class="top-brand">Pro<span class="core">Core</span></div>
  </div>
+
  <div class="top-right">
-  <select class="class-select" id="classSelect" onchange="saveClass()" aria-label="Choose class">
+  <select class="class-select" id="classSelect" onchange="saveClass()">
    <option value="">Class</option>
-   <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+   <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+   <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+   <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+   <option>Class 10</option><option>Class 11</option><option>Class 12</option>
   </select>
   <button class="settings-btn" onclick="openPersonalisation()" aria-label="Settings">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L13.8 2h-4l-.4 3.1a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5 2 1.5a7.5 7.5 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>
   </button>
  </div>
 </header>
@@ -134,8 +154,10 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <section class="content" id="content">
  <div class="chat-area">
   <div class="welcome" id="welcome">
+   <div class="monogram">PC</div>
    <h1>What can I help you with?</h1>
    <p>Your learning companion. Ask questions, explore ideas and discover knowledge.</p>
+
    <div class="suggestions">
     <button class="suggestion" onclick="quickAsk('Explain a science topic in simple English.')">
      <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7c3-1 5 0 7 3 2-3 4-4 7-3M5 17c3 1 5 0 7-3 2 3 4 4 7 3"/></svg>Explain a science topic
@@ -146,7 +168,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <button class="suggestion" onclick="quickAsk('Help me revise a chapter.')">
      <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Revise a chapter
     </button>
-    <button class="suggestion" onclick="quickAsk('Create a short practice quiz for me.')">
+    <button class="suggestion" onclick="quickAsk('Create a practice quiz for my class.')">
      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.3 1-2 1.4-2 3M12 17h.01"/></svg>Practice questions
     </button>
    </div>
@@ -159,22 +181,27 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  <div class="composer">
   <textarea id="prompt" rows="1" placeholder="Ask ProCore anything..."></textarea>
   <div class="composer-tools">
-   <button class="tool" onclick="document.getElementById('fileInput').click()" aria-label="Attach document">
+
+   <button class="tool" onclick="$('fileInput').click()" aria-label="Attach document">
     <svg viewBox="0 0 24 24"><path d="M8 12.5 15.5 5a4 4 0 0 1 5.7 5.7l-9.1 9.1a6 6 0 0 1-8.5-8.5l9-9"/></svg>
    </button>
+
    <input class="hidden-file" id="fileInput" type="file" accept=".txt,.pdf,.docx" onchange="readFile(this.files[0])">
+
    <button class="tool" id="speakerButton" onclick="toggleSpeech()" aria-label="Toggle spoken answers">
     <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
    </button>
+
    <button class="tool" id="micButton" onclick="startVoice()" aria-label="Voice input">
     <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
    </button>
-   <button class="send" id="sendButton" onclick="sendMessage()" aria-label="Send message">
+
+   <button class="send" id="sendButton" onclick="sendMessage()" aria-label="Send">
     <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
    </button>
   </div>
  </div>
- <div class="footer-note">AI assistant · Local memory · Document support</div>
+ <div class="footer-note">Wikipedia connected · Local memory enabled</div>
 </section>
 </main>
 </div>
@@ -182,19 +209,26 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="overlay" id="personalOverlay" onclick="if(event.target===this)closeDialogs()">
  <div class="dialog">
   <h2>Personalisation</h2>
-  <p>Choose how ProCore should help you.</p>
-  <label for="settingClass">Your class</label>
+  <p>Set your learning preferences.</p>
+  <label>Your class</label>
   <select id="settingClass">
-   <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+   <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+   <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+   <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+   <option>Class 10</option><option>Class 11</option><option>Class 12</option>
   </select>
-  <label for="settingSubject">Favourite subject</label>
+  <label>Favourite subject</label>
   <select id="settingSubject">
-   <option>All subjects</option><option>Mathematics</option><option>Science</option><option>English</option><option>Hindi</option><option>Sanskrit</option><option>Social Science</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Computer Science</option><option>Commerce</option><option>Humanities</option>
+   <option>All subjects</option><option>Mathematics</option><option>Science</option>
+   <option>English</option><option>Hindi</option><option>Sanskrit</option>
+   <option>Social Science</option><option>Physics</option><option>Chemistry</option>
+   <option>Biology</option><option>Computer Science</option><option>Commerce</option>
+   <option>Humanities</option>
   </select>
-  <label for="settingStyle">Explanation style</label>
+  <label>Explanation style</label>
   <textarea id="settingStyle" rows="3" placeholder="Example: Simple English, step by step."></textarea>
-  <label for="settingMemory">Things to remember</label>
-  <textarea id="settingMemory" rows="3" placeholder="Your learning preferences and useful context."></textarea>
+  <label>Saved memory</label>
+  <textarea id="settingMemory" rows="3" placeholder="Learning preferences and useful information."></textarea>
   <button class="action" onclick="savePersonalisation()">Save changes</button>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
  </div>
@@ -203,8 +237,8 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="overlay" id="memoryOverlay" onclick="if(event.target===this)closeDialogs()">
  <div class="dialog">
   <h2>Saved memory</h2>
-  <p>Your preferences are stored in this browser.</p>
-  <div id="memoryDisplay" style="white-space:pre-wrap;line-height:1.7;color:#dedee7;margin-top:15px"></div>
+  <p>Stored locally in this browser.</p>
+  <div id="memoryDisplay" style="white-space:pre-wrap;line-height:1.7;margin-top:15px"></div>
   <button class="action" onclick="closeDialogs();openPersonalisation()">Edit memory</button>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
  </div>
@@ -213,7 +247,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="overlay" id="searchOverlay" onclick="if(event.target===this)closeDialogs()">
  <div class="dialog">
   <h2>Search chats</h2>
-  <input id="searchInput" placeholder="Search chat history..." oninput="showSearchResults()">
+  <input id="searchInput" placeholder="Search your conversations..." oninput="showSearchResults()">
   <div id="searchResults" style="margin-top:15px"></div>
   <button class="action cancel" onclick="closeDialogs()">Close</button>
  </div>
@@ -227,8 +261,15 @@ let speechEnabled=true;
 let attachedText="";
 let busy=false;
 
-function prefs(){return JSON.parse(localStorage.getItem("procore_prefs")||"{}")}
-function saveChats(){localStorage.setItem("procore_chats",JSON.stringify(chats));renderHistory()}
+function prefs(){
+ try{return JSON.parse(localStorage.getItem("procore_prefs")||"{}")}
+ catch{return {}}
+}
+function saveChats(){
+ try{localStorage.setItem("procore_chats",JSON.stringify(chats))}
+ catch{alert("Browser storage is full. Consider deleting old chats.")}
+ renderHistory();
+}
 function saveClass(){
  const p=prefs();p.studentClass=$("classSelect").value;
  localStorage.setItem("procore_prefs",JSON.stringify(p));
@@ -236,7 +277,8 @@ function saveClass(){
 function newChat(){
  currentChat={id:Date.now(),title:"New chat",messages:[]};
  chats.unshift(currentChat);saveChats();renderMessages();
- $("welcome").style.display="block";$("sidebar").classList.remove("open");
+ $("welcome").style.display="block";
+ $("sidebar").classList.remove("open");
  $("prompt").focus();
 }
 function renderHistory(){
@@ -244,7 +286,10 @@ function renderHistory(){
  chats.forEach(c=>{
   const b=document.createElement("button");
   b.textContent=c.title||"New chat";
-  b.onclick=()=>{currentChat=c;renderMessages();$("sidebar").classList.remove("open")};
+  b.onclick=()=>{
+   currentChat=c;renderMessages();
+   $("sidebar").classList.remove("open");
+  };
   $("history").appendChild(b);
  });
 }
@@ -254,9 +299,9 @@ function renderMessages(){
  currentChat.messages.forEach(m=>addBubble(m.role,m.text,false));
  $("welcome").style.display=currentChat.messages.length?"none":"block";
 }
-function addBubble(role,text,save=true,error=false){
+function addBubble(role,text,save=true){
  const d=document.createElement("div");
- d.className="message "+(role==="user"?"user":"assistant")+(error?" error":"");
+ d.className="message "+(role==="user"?"user":"assistant");
  d.textContent=text;
  $("messages").appendChild(d);
  $("content").scrollTop=$("content").scrollHeight;
@@ -267,58 +312,171 @@ function addBubble(role,text,save=true,error=false){
  return d;
 }
 function quickAsk(t){$("prompt").value=t;sendMessage()}
+
+/* WIKIPEDIA LIVE SEARCH */
+async function wikipediaSearch(question){
+ const clean=question
+  .replace(/^(please |can you |could you |tell me |explain |what is |who is |define |describe |search for )/i,"")
+  .replace(/\?+$/,"")
+  .trim();
+
+ if(!clean)return [];
+
+ const url="https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="
+  +encodeURIComponent(clean)
+  +"&format=json&origin=*&srlimit=3";
+
+ const response=await fetch(url);
+ if(!response.ok)throw Error("Wikipedia search is temporarily unavailable.");
+
+ const data=await response.json();
+ const results=data.query?.search||[];
+ if(!results.length)return [];
+
+ const ids=results.map(x=>x.pageid).join("|");
+ const detailURL="https://en.wikipedia.org/w/api.php?action=query&pageids="
+  +ids+"&prop=extracts&exintro=1&explaintext=1&format=json&origin=*";
+
+ const detailResponse=await fetch(detailURL);
+ if(!detailResponse.ok)throw Error("Could not load Wikipedia articles.");
+
+ const details=await detailResponse.json();
+ return results.map(item=>{
+  const page=details.query.pages[item.pageid]||{};
+  return {
+   title:item.title,
+   extract:(page.extract||item.snippet||"").replace(/<[^>]*>/g,""),
+   url:"https://en.wikipedia.org/?curid="+item.pageid
+  };
+ });
+}
+
+/* BASIC BUILT-IN LEARNING HELP */
+function calculateMath(text){
+ const cleaned=text.replace(/,/g,"").trim();
+ if(!/^[\d\s()+\-*/.%^]+$/.test(cleaned))return null;
+ if(!/[\d][+\-*/^%]/.test(cleaned))return null;
+ if(!/^[\d\s()+\-*/.%^]+$/.test(cleaned))return null;
+ try{
+  const expression=cleaned.replace(/\^/g,"**");
+  if(!/^[\d\s()+\-*/.%]+$/.test(expression))return null;
+  const answer=Function('"use strict";return ('+expression+')')();
+  if(typeof answer==="number"&&Number.isFinite(answer))
+   return "The answer is "+answer+".";
+ }catch{}
+ return null;
+}
+function localStudyAnswer(question){
+ const q=question.toLowerCase();
+ const math=calculateMath(question);
+ if(math)return math;
+
+ if(q.includes("hello")||q.includes("hi ")||q==="hi")
+  return "Hello! I'm ProCore. Ask me a question, choose your class, or upload a document and I'll help you study.";
+
+ if(q.includes("photosynthesis"))
+  return "Photosynthesis is the process by which green plants make their own food using sunlight, water and carbon dioxide. Chlorophyll in leaves absorbs sunlight. Oxygen is released during this process.";
+
+ if(q.includes("gravity"))
+  return "Gravity is the force of attraction between objects that have mass. Earth's gravity pulls objects towards its centre. It is why objects fall when dropped.";
+
+ if(q.includes("fraction"))
+  return "A fraction represents a part of a whole. It has a numerator (top number) and denominator (bottom number). For example, 1/2 means one out of two equal parts.";
+
+ if(q.includes("evaporation"))
+  return "Evaporation is the process in which a liquid changes into vapour from its surface. Heat can increase the rate of evaporation.";
+
+ if(q.includes("quiz")||q.includes("practice questions"))
+  return "Here is a quick practice question:\n\n1. Explain one important idea from your current chapter.\n2. Give one real-life example.\n3. Write a short definition of the main term.\n\nTell me your chapter and I can help you practise that topic.";
+
+ if(q.includes("revise"))
+  return "I can help you revise. Tell me the chapter name and your class, and I'll help organise the important concepts, definitions and practice questions.";
+
+ return null;
+}
+
+function buildAnswer(question,articles,documentText){
+ let answer="";
+ const local=localStudyAnswer(question);
+ const p=prefs();
+
+ if(local)answer+=local+"\n\n";
+
+ if(documentText){
+  answer+="DOCUMENT INFORMATION\n";
+  answer+="I extracted text from your uploaded document. Here is an excerpt to use in our discussion:\n\n";
+  answer+=documentText.slice(0,5000);
+  if(documentText.length>5000)answer+="\n\n[The document is longer than this preview.]";
+  answer+="\n\n";
+ }
+
+ if(articles.length){
+  answer+="WIKIPEDIA SEARCH RESULTS\n\n";
+  articles.forEach((a,i)=>{
+   answer+=(i+1)+". "+a.title+"\n";
+   answer+=(a.extract||"No article summary was available.").slice(0,1800)+"\n";
+   answer+="Article: "+a.url+"\n\n";
+  });
+  answer+="These are Wikipedia search results, not a complete textbook answer. Check the linked articles for more detail.";
+ }else if(!local&&!documentText){
+  answer+="I couldn't find a useful Wikipedia article for that exact question. Try a more specific search phrase, or tell me the chapter and topic you're studying.";
+ }
+
+ if(p.style)answer+="\n\nYour preferred explanation style: "+p.style;
+ return answer.trim();
+}
+
 async function sendMessage(){
  if(busy)return;
  const text=$("prompt").value.trim();
  if(!text&&!attachedText)return;
  if(!currentChat)newChat();
+
  $("prompt").value="";
  $("welcome").style.display="none";
- if(currentChat.messages.length===0)currentChat.title=text.slice(0,38)||"Document chat";
- addBubble("user",text+(attachedText?"\n[Document attached]":""));
- const documentText=attachedText;
+
+ if(currentChat.messages.length===0)
+  currentChat.title=(text||"Document chat").slice(0,38);
+
+ const doc=attachedText;
  attachedText="";
- busy=true;$("sendButton").style.opacity=".5";
- const loading=addBubble("assistant","ProCore is thinking...",false);
+ addBubble("user",text+(doc?"\n[Document attached]":""));
+
+ busy=true;
+ $("sendButton").style.opacity=".5";
+ const loading=addBubble("assistant","Searching Wikipedia and preparing your answer...",false);
+
  try{
-  const p=prefs();
-  const history=currentChat.messages.slice(-16).map(m=>({role:m.role,text:m.text}));
-  const response=await fetch("/api/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    message:text,
-    history,
-    document:documentText,
-    className:$("classSelect").value||p.studentClass||"",
-    subject:p.subject||"All subjects",
-    style:p.style||"",
-    memory:p.memory||""
-   })
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"The AI service returned an error.");
-  const answer=data.reply||"I couldn't create a response. Please try again.";
-  loading.textContent=answer;
-  currentChat.messages.push({role:"assistant",text:answer});
+  const articles=text?await wikipediaSearch(text):[];
+  const answer=buildAnswer(text,articles,doc);
+  loading.textContent=answer||"I couldn't prepare an answer. Please try again.";
+
+  currentChat.messages.push({role:"assistant",text:loading.textContent});
   saveChats();
+
   if(speechEnabled&&"speechSynthesis" in window){
    speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(answer);u.lang="en-IN";speechSynthesis.speak(u);
+   const spoken=loading.textContent.slice(0,3500);
+   const u=new SpeechSynthesisUtterance(spoken);
+   u.lang="en-IN";
+   speechSynthesis.speak(u);
   }
- }catch(err){
-  loading.textContent="Couldn't connect to ProCore AI.\n\n"+err.message+"\n\nCheck that the backend is deployed and its AI key is configured.";
-  loading.classList.add("error");
+ }catch(error){
+  loading.textContent="I couldn't connect to Wikipedia right now. Please check your internet connection and try again.\n\n"+error.message;
+  currentChat.messages.push({role:"assistant",text:loading.textContent});
+  saveChats();
  }finally{
-  busy=false;$("sendButton").style.opacity="1";
+  busy=false;
+  $("sendButton").style.opacity="1";
   $("content").scrollTop=$("content").scrollHeight;
  }
 }
+
 function openPersonalisation(){
  const p=prefs();
  $("settingClass").value=p.studentClass||"Class 7";
  $("settingSubject").value=p.subject||"All subjects";
- $("settingStyle").value=p.style||"";
+ $("settingStyle").value=p.style||"Simple English, step by step.";
  $("settingMemory").value=p.memory||"";
  $("personalOverlay").style.display="flex";
 }
@@ -339,22 +497,32 @@ function openMemory(){
  "Class: "+(p.studentClass||"Not selected")+
  "\nSubject: "+(p.subject||"Not selected")+
  "\nExplanation style: "+(p.style||"Not set")+
- "\n\nRemembered information:\n"+(p.memory||"No saved memory.");
+ "\n\nSaved information:\n"+(p.memory||"No saved memory.");
  $("memoryOverlay").style.display="flex";
 }
-function searchChats(){$("searchOverlay").style.display="flex";$("searchInput").value="";showSearchResults()}
+function openSearch(){
+ $("searchOverlay").style.display="flex";
+ $("searchInput").value="";
+ showSearchResults();
+}
 function showSearchResults(){
  const q=$("searchInput").value.toLowerCase().trim();
  const box=$("searchResults");box.innerHTML="";
- const found=chats.filter(c=>(c.title||"").toLowerCase().includes(q)||c.messages.some(m=>m.text.toLowerCase().includes(q)));
+ const found=chats.filter(c=>
+  (c.title||"").toLowerCase().includes(q)||
+  c.messages.some(m=>m.text.toLowerCase().includes(q))
+ );
  found.forEach(c=>{
-  const b=document.createElement("button");b.className="sidebtn";b.textContent=c.title;
+  const b=document.createElement("button");
+  b.className="sidebtn";b.textContent=c.title||"New chat";
   b.onclick=()=>{currentChat=c;renderMessages();closeDialogs()};
   box.appendChild(b);
  });
  if(!found.length)box.textContent="No matching chats found.";
 }
-function closeDialogs(){document.querySelectorAll(".overlay").forEach(x=>x.style.display="none")}
+function closeDialogs(){
+ document.querySelectorAll(".overlay").forEach(x=>x.style.display="none");
+}
 function toggleSidebar(){$("sidebar").classList.toggle("open")}
 function openNCERT(){window.open("https://ncert.nic.in/textbook.php","_blank")}
 function toggleSpeech(){
@@ -365,10 +533,18 @@ function toggleSpeech(){
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert("Voice input is not supported in this browser.");return}
- const rec=new SR();rec.lang="en-IN";rec.interimResults=false;
+ const rec=new SR();
+ rec.lang="en-IN";
+ rec.interimResults=false;
  $("micButton").style.color="var(--purple)";
- rec.onresult=e=>{$("prompt").value=e.results[0][0].transcript;$("micButton").style.color=""};
- rec.onerror=()=>{$("micButton").style.color="";alert("Voice input could not start. Try again.")};
+ rec.onresult=e=>{
+  $("prompt").value=e.results[0][0].transcript;
+  $("micButton").style.color="";
+ };
+ rec.onerror=()=>{
+  $("micButton").style.color="";
+  alert("Voice input could not start. Try again.");
+ };
  rec.onend=()=>$("micButton").style.color="";
  rec.start();
 }
@@ -376,37 +552,53 @@ async function readFile(file){
  if(!file)return;
  try{
   const name=file.name.toLowerCase();
-  if(name.endsWith(".txt"))attachedText=await file.text();
-  else if(name.endsWith(".pdf")){
+
+  if(name.endsWith(".txt")){
+   attachedText=await file.text();
+  }else if(name.endsWith(".pdf")){
    if(!window.pdfjsLib)throw Error("PDF reader unavailable.");
-   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   pdfjsLib.GlobalWorkerOptions.workerSrc=
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-   let text="";
+   let content="";
    for(let i=1;i<=Math.min(pdf.numPages,20);i++){
     const page=await pdf.getPage(i);
     const data=await page.getTextContent();
-    text+="Page "+i+": "+data.items.map(x=>x.str).join(" ")+"\n";
+    content+="Page "+i+": "+data.items.map(x=>x.str).join(" ")+"\n";
    }
-   attachedText=text;
+   attachedText=content;
   }else if(name.endsWith(".docx")){
    if(!window.mammoth)throw Error("Word document reader unavailable.");
    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
    attachedText=result.value;
-  }else throw Error("Choose a PDF, TXT or DOCX file.");
-  $("prompt").value="Please help me with the document I attached.";
- }catch(e){alert(e.message||"Could not read this document.")}
+  }else{
+   throw Error("Please choose a PDF, TXT or DOCX document.");
+  }
+
+  $("prompt").value="Please help me understand the document I uploaded.";
+ }catch(e){
+  alert(e.message||"Could not read the document.");
+ }
  $("fileInput").value="";
 }
+
 $("prompt").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();sendMessage();
+ }
 });
-const p=prefs();
-if(p.studentClass)$("classSelect").value=p.studentClass;
+
+const saved=prefs();
+if(saved.studentClass)$("classSelect").value=saved.studentClass;
 renderHistory();
-if(chats.length){currentChat=chats[0];renderMessages()}
-else{
+
+if(chats.length){
+ currentChat=chats[0];
+ renderMessages();
+}else{
  currentChat={id:Date.now(),title:"New chat",messages:[]};
- chats.unshift(currentChat);saveChats();
+ chats.unshift(currentChat);
+ saveChats();
 }
 </script>
 </body>
