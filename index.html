@@ -1,738 +1,338 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCore AI</title>
-
+<title>ELEMENTAL LEGENDS</title>
 <style>
-:root {
-  --bg:#09090d;
-  --panel:#111116;
-  --panel2:#191920;
-  --purple:#8b5cf6;
-  --purple2:#a78bfa;
-  --text:#f5f3ff;
-  --muted:#9995a8;
-  --border:#292632;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  height:100dvh;
-  overflow:hidden;
-}
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-.app {display:flex;height:100dvh}
-.sidebar {
-  width:265px;
-  background:#0d0d12;
-  border-right:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  padding:18px 13px;
-  transition:.25s;
-  flex-shrink:0;
-}
-.logo {
-  width:100%;
-  max-height:75px;
-  object-fit:contain;
-  margin:0 auto 22px;
-}
-.new-chat,.side-button {
-  background:transparent;
-  border:1px solid var(--border);
-  color:var(--text);
-  padding:12px;
-  border-radius:10px;
-  text-align:left;
-  margin-bottom:8px;
-  width:100%;
-}
-.new-chat {
-  background:var(--purple);
-  border:0;
-  color:white;
-  font-weight:bold;
-}
-.side-button:hover,.new-chat:hover {filter:brightness(1.2)}
-.side-title {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1.4px;
-  margin:22px 8px 10px;
-}
-.sidebar-scroll {overflow:auto;flex:1}
-.class-list {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-}
-.class-button {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
-  border-radius:8px;
-  padding:9px 3px;
-  font-size:12px;
-}
-.class-button.active {
-  border-color:var(--purple);
-  background:#29203e;
-}
-.subjects {
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-  padding:0 8px;
-}
-.sidebar-bottom {padding-top:12px}
-.main {flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar {
-  height:60px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 20px;
-  border-bottom:1px solid var(--border);
-}
-.topbar-title {font-weight:bold}
-.status {font-size:12px;color:var(--muted)}
-.status.ready {color:#a78bfa}
-.menu-button {
-  background:none;border:0;color:white;font-size:23px;
-}
-.chat-area {
-  flex:1;
-  overflow-y:auto;
-  padding:30px 18px 25px;
-}
-.welcome {
-  max-width:700px;
-  margin:11vh auto 0;
-  text-align:center;
-}
-.welcome h1 {font-size:34px;margin:0 0 12px}
-.welcome h1 span {color:var(--purple2)}
-.welcome p {color:var(--muted);line-height:1.6}
-.suggestions {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-top:30px;
-}
-.suggestion {
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:var(--text);
-  border-radius:12px;
-  padding:15px;
-  text-align:left;
-}
-.suggestion:hover {border-color:var(--purple)}
-.messages {max-width:780px;margin:auto}
-.message {
-  display:flex;
-  gap:13px;
-  margin:0 0 25px;
-  line-height:1.7;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.avatar {
-  width:30px;height:30px;flex-shrink:0;
-  border-radius:9px;
-  display:grid;place-items:center;
-  background:#29203e;
-  color:var(--purple2);
-  font-size:12px;font-weight:bold;
-}
-.message.user .avatar {background:#25252d;color:white}
-.message-content {flex:1;padding-top:3px}
-.message-content p {margin:0 0 10px}
-.message-content pre {
-  white-space:pre-wrap;
-  overflow-x:auto;
-  background:#17151e;
-  padding:12px;
-  border-radius:9px;
-}
-.composer-wrap {
-  padding:12px 18px 18px;
-  background:linear-gradient(transparent,var(--bg) 20%);
-}
-.composer {
-  max-width:780px;
-  margin:auto;
-  border:1px solid #383044;
-  background:#15141b;
-  border-radius:17px;
-  padding:10px;
-  display:flex;
-  align-items:flex-end;
-  gap:8px;
-}
-.composer:focus-within {border-color:var(--purple)}
-#prompt {
-  flex:1;
-  resize:none;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  min-height:28px;
-  max-height:150px;
-  padding:7px;
-}
-.icon-button {
-  width:36px;height:36px;
-  background:transparent;
-  border:0;
-  color:#c7c0d6;
-  border-radius:9px;
-  font-size:19px;
-}
-.icon-button:hover {background:#29203e}
-.send-button {
-  width:38px;height:38px;
-  border:0;border-radius:11px;
-  background:var(--purple);
-  color:white;font-size:19px;
-}
-.send-button:disabled {opacity:.4}
-.disclaimer {
-  max-width:780px;
-  margin:9px auto 0;
-  text-align:center;
-  color:#777181;
-  font-size:10px;
-}
-#fileInput {display:none}
-.typing {color:var(--muted);font-size:13px}
-@media(max-width:700px) {
-  .sidebar {
-    position:fixed;z-index:5;top:0;bottom:0;left:0;
-    transform:translateX(-100%);
-  }
-  .sidebar.open {transform:translateX(0)}
-  .welcome {margin-top:8vh}
-  .welcome h1 {font-size:27px}
-  .suggestions {grid-template-columns:1fr}
-  .chat-area {padding:22px 13px}
-  .composer-wrap {padding:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090b18;color:white;overflow-x:hidden}
+button{cursor:pointer;border:0;color:white;font-weight:bold}
+#app{min-height:100vh}
+header{height:65px;background:#11152a;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid #34345d;position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:900;color:#b98aff;letter-spacing:1px}
+.money{display:flex;gap:12px;font-size:13px}
+.currency{background:#222746;padding:10px 13px;border-radius:12px}
+nav{display:flex;gap:8px;padding:14px 4%;overflow-x:auto;background:#11152a}
+nav button{background:#222746;padding:12px 17px;border-radius:9px;white-space:nowrap}
+nav button.active,nav button:hover{background:#804cff}
+main{padding:20px 5%;max-width:1200px;margin:auto}
+.panel{display:none}
+.panel.active{display:block}
+.hero{min-height:300px;background:linear-gradient(120deg,#241044,#151d45,#102c4b);border:1px solid #6650a3;border-radius:22px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,55px);line-height:1.1}
+.hero p{color:#c7c4df;margin:15px 0}
+.hero-art{font-size:100px;filter:drop-shadow(0 0 25px #a76bff)}
+.primary{background:linear-gradient(100deg,#8a45ff,#4b78ff);padding:15px 25px;border-radius:10px;margin-top:10px}
+h2{font-size:25px;margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#151a31;border:1px solid #30365a;border-radius:15px;padding:15px;text-align:center;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#9866ff}
+.emoji{font-size:48px;margin:12px 0}
+.card h3{margin:7px 0}
+.card p{font-size:12px;color:#aaaecb;margin:7px 0}
+.card button{background:#7145d9;padding:10px;border-radius:8px;width:100%;margin-top:9px}
+.card button:disabled{background:#41465b;color:#b6bad0}
+.section{background:#141a32;padding:20px;border-radius:16px;margin-top:20px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{flex:1;min-width:100px;background:#252c4a;padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:23px;color:#bda0ff}
+#game{display:none;position:fixed;inset:0;background:#080d1a;z-index:20}
+#game canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;pointer-events:none}
+.hud button,.controls button{pointer-events:auto;background:#272b4e;padding:13px;border-radius:10px}
+.health{background:#282e4d;padding:12px;border-radius:10px;width:170px}
+.bar{height:9px;background:#555;margin-top:8px;border-radius:10px;overflow:hidden}
+.bar div{height:100%;width:100%;background:#43e58a}
+.controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-around;align-items:center}
+.controls button{width:65px;height:65px;border-radius:50%;font-size:20px}
+.controls button:active{background:#945cff}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#28264b;padding:13px 22px;border-radius:12px;display:none;z-index:50;text-align:center}
+.character{font-size:75px}
+.mission{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #30365a;gap:10px}
+.mission button{background:#6846bd;padding:9px;border-radius:8px}
+footer{text-align:center;color:#777b9c;padding:30px}
+@media(max-width:600px){
+ header{padding:0 12px}.logo{font-size:14px}.money{gap:5px;font-size:11px}
+ .currency{padding:8px}.hero{padding:22px}.hero-art{font-size:65px}
+ main{padding:15px}.grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
-
 <body>
-<div class="app">
+<div id="app">
+<header>
+<div class="logo">⚡ ELEMENTAL LEGENDS</div>
+<div class="money">
+<div class="currency">🪙 <span id="coins">1000</span></div>
+<div class="currency">💎 <span id="gems">50</span></div>
+</div>
+</header>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('elements',this)">🔥 Elements</button>
+<button onclick="show('characters',this)">🦸 Characters</button>
+<button onclick="show('shop',this)">🛒 Shop</button>
+<button onclick="show('missions',this)">🎯 Missions</button>
+<button onclick="show('inventory',this)">🎒 Inventory</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="hero">
+<div>
+<p>WELCOME, WARRIOR</p>
+<h1>MASTER THE<br>ELEMENTS.</h1>
+<p>Choose your power. Build your legend. Win the arena.</p>
+<button class="primary" onclick="startGame()">⚔ PLAY BATTLE</button>
+</div>
+<div class="hero-art">⚡🔥</div>
+</div>
+<div class="stats">
+<div class="stat">LEVEL<strong id="level">1</strong></div>
+<div class="stat">WINS<strong id="wins">0</strong></div>
+<div class="stat">KILLS<strong id="kills">0</strong></div>
+<div class="stat">POWER<strong id="power">100</strong></div>
+</div>
+<div class="section">
+<h2>🌟 YOUR CURRENT ELEMENT</h2>
+<div class="character" id="homeCharacter">🔥</div>
+<h3 id="homeElement">Fire</h3>
+<p id="homeDescription">The power of burning flames.</p>
+</div>
+<div class="section">
+<h2>⚔ QUICK PLAY</h2>
+<p>Enter the training arena and defeat the enemy bots to earn coins.</p>
+<button class="primary" onclick="startGame()">START BATTLE →</button>
+</div>
+</section>
 
-<aside class="sidebar" id="sidebar">
-  <img class="logo" src="./procore-logo.png" alt="ProCore"
-       onerror="this.style.display='none'">
+<section id="elements" class="panel">
+<h2>🔥 ELEMENTAL POWERS</h2>
+<p>Unlock elements and become stronger.</p>
+<div class="grid" id="elementGrid"></div>
+</section>
 
-  <button class="new-chat" onclick="newChat()">＋ New chat</button>
-  <button class="side-button" onclick="searchChats()">⌕ Search chats</button>
+<section id="characters" class="panel">
+<h2>🦸 HERO COLLECTION</h2>
+<div class="grid" id="characterGrid"></div>
+</section>
 
-  <div class="sidebar-scroll">
-    <div class="side-title">YOUR WORKSPACE</div>
-    <button class="side-button" onclick="showHistory()">Chat history</button>
-    <button class="side-button" onclick="showMemory()">Saved memory</button>
-    <button class="side-button" onclick="showPersonalisation()">Personalisation</button>
-    <button class="side-button" onclick="openNCERT()">NCERT textbooks</button>
+<section id="shop" class="panel">
+<h2>🛒 LEGENDARY SHOP</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🪙</div><h3>Coin Pack</h3><p>Get 500 coins</p><button onclick="buyCoins()">GET 500 COINS</button></div>
+<div class="card"><div class="emoji">💎</div><h3>Gem Pack</h3><p>Use earned gems</p><button onclick="buyGems()">EXCHANGE 1000 COINS</button></div>
+<div class="card"><div class="emoji">⚔️</div><h3>Power Boost</h3><p>Increase your power</p><button onclick="boost()">UPGRADE · 500</button></div>
+<div class="card"><div class="emoji">👑</div><h3>Elite Skin</h3><p>Golden warrior look</p><button onclick="buySkin()">UNLOCK · 1000</button></div>
+</div>
+</section>
 
-    <div class="side-title">SELECT CLASS</div>
-    <div class="class-list" id="classList"></div>
+<section id="missions" class="panel">
+<h2>🎯 DAILY MISSIONS</h2>
+<div class="section" id="missionList"></div>
+</section>
 
-    <div class="side-title">SUBJECTS</div>
-    <div class="subjects">
-      Mathematics<br>
-      Science<br>
-      English<br>
-      Hindi<br>
-      Sanskrit<br>
-      Social Science<br>
-      Physics<br>
-      Chemistry<br>
-      Biology<br>
-      Commerce<br>
-      Humanities
-    </div>
-  </div>
-
-  <div class="sidebar-bottom">
-    <button class="side-button" onclick="clearHistory()">Clear chat history</button>
-  </div>
-</aside>
-
-<main class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="menu-button" onclick="toggleSidebar()">☰</button>
-      <span class="topbar-title">ProCore</span>
-    </div>
-    <span class="status" id="status">AI not loaded</span>
-  </header>
-
-  <section class="chat-area" id="chatArea">
-    <div class="welcome" id="welcome">
-      <h1>Welcome to <span>ProCore</span></h1>
-      <p>Your learning assistant. Ask questions, explore ideas and understand new topics.</p>
-      <div class="suggestions">
-        <button class="suggestion" onclick="askSuggestion('Explain photosynthesis simply')">Explain photosynthesis</button>
-        <button class="suggestion" onclick="askSuggestion('Help me solve a maths problem')">Help with mathematics</button>
-        <button class="suggestion" onclick="askSuggestion('What is artificial intelligence?')">What is artificial intelligence?</button>
-        <button class="suggestion" onclick="askSuggestion('Give me a short study plan')">Create a study plan</button>
-      </div>
-    </div>
-    <div class="messages" id="messages"></div>
-  </section>
-
-  <div class="composer-wrap">
-    <div class="composer">
-      <input id="fileInput" type="file" accept=".txt,.pdf,.docx">
-      <button class="icon-button" title="Attach document" onclick="document.getElementById('fileInput').click()">＋</button>
-      <textarea id="prompt" rows="1" placeholder="Message ProCore..."></textarea>
-      <button class="icon-button" title="Voice input" onclick="startVoice()">♩</button>
-      <button class="send-button" id="sendButton" title="Send" onclick="sendMessage()">↑</button>
-    </div>
-    <div class="disclaimer" id="fileStatus">ProCore can make mistakes. Check important information.</div>
-  </div>
+<section id="inventory" class="panel">
+<h2>🎒 YOUR INVENTORY</h2>
+<div class="section">
+<h3>Unlocked Elements</h3><p id="ownedElements"></p>
+<h3 style="margin-top:20px">Unlocked Characters</h3><p id="ownedCharacters"></p>
+<h3 style="margin-top:20px">Skins</h3><p id="ownedSkins">Default Warrior</p>
+</div>
+</section>
 </main>
+<footer>ELEMENTAL LEGENDS · CREATE YOUR OWN DESTINY</footer>
 </div>
 
-<script type="module">
-import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
-
-const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
-const statusEl = document.getElementById("status");
-
-window.procoreEngine = null;
-window.procoreReady = false;
-window.procoreLoadError = "";
-
-async function loadAI() {
-  if (!navigator.gpu) {
-    statusEl.textContent = "WebGPU unavailable";
-    window.procoreLoadError =
-      "This browser does not support WebGPU. Try a compatible browser or device.";
-    return;
-  }
-
-  statusEl.textContent = "Loading AI model...";
-
-  try {
-    window.procoreEngine = await CreateMLCEngine(MODEL, {
-      initProgressCallback: (progress) => {
-        const percent = Math.round((progress.progress || 0) * 100);
-        statusEl.textContent = progress.text || `Loading AI ${percent}%`;
-      }
-    });
-
-    window.procoreReady = true;
-    statusEl.textContent = "AI ready";
-    statusEl.classList.add("ready");
-  } catch (error) {
-    console.error(error);
-    window.procoreLoadError =
-      "The AI model could not load. Check your browser, internet connection and available device memory.";
-    statusEl.textContent = "AI loading failed";
-  }
-}
-
-window.procoreAIReady = loadAI();
-</script>
+<div id="game">
+<canvas id="arena"></canvas>
+<div class="hud">
+<div class="health">❤️ HEALTH <span id="hp">100</span><div class="bar"><div id="hpbar"></div></div></div>
+<button onclick="endGame()">✕ EXIT</button>
+<div class="health">⭐ SCORE <span id="score">0</span></div>
+</div>
+<div class="controls">
+<button onclick="move(-1,0)">⬅</button>
+<button onclick="move(0,-1)">⬆</button>
+<button onclick="move(0,1)">⬇</button>
+<button onclick="move(1,0)">➡</button>
+<button onclick="attack()">⚡</button>
+</div>
+</div>
+<div id="message"></div>
 
 <script>
-const $ = id => document.getElementById(id);
+const elements=[
+{name:"Fire",icon:"🔥",cost:0,desc:"Burn enemies with blazing flames.",power:100},
+{name:"Water",icon:"💧",cost:500,desc:"Control the power of water.",power:120},
+{name:"Earth",icon:"🌍",cost:1000,desc:"Command the strength of the earth.",power:140},
+{name:"Wind",icon:"🌪️",cost:1500,desc:"Move with incredible speed.",power:150},
+{name:"Lightning",icon:"⚡",cost:3000,desc:"Unleash electric energy.",power:180},
+{name:"Ice",icon:"❄️",cost:4000,desc:"Freeze the battlefield.",power:190},
+{name:"Nature",icon:"🌿",cost:5000,desc:"Control plants and nature.",power:200},
+{name:"Shadow",icon:"🌑",cost:8000,desc:"Use the power of darkness.",power:230},
+{name:"Light",icon:"☀️",cost:10000,desc:"Master the power of light.",power:250},
+{name:"Crystal",icon:"💎",cost:15000,desc:"Create powerful crystal attacks.",power:270},
+{name:"Magma",icon:"🌋",cost:20000,desc:"Control molten lava.",power:300},
+{name:"Cosmic",icon:"🌌",cost:35000,desc:"Harness cosmic energy.",power:350},
+{name:"Void",icon:"🌀",cost:50000,desc:"Control mysterious void energy.",power:400},
+{name:"Metal",icon:"⚙️",cost:12000,desc:"Master metal and steel.",power:260},
+{name:"Sound",icon:"🔊",cost:7000,desc:"Attack using sound waves.",power:210},
+{name:"Time",icon:"⏳",cost:60000,desc:"Manipulate time itself.",power:450}
+];
 
-let currentClass = localStorage.getItem("procore_class") || "7";
-let chats = JSON.parse(localStorage.getItem("procore_chats") || "[]");
-let currentChat = null;
-let documentText = "";
-let busy = false;
+const characters=[
+{name:"Flame Knight",icon:"🧑‍🚀",cost:0,element:"Fire"},
+{name:"Ocean Guardian",icon:"🧜",cost:1000,element:"Water"},
+{name:"Stone Titan",icon:"🗿",cost:2500,element:"Earth"},
+{name:"Storm Ninja",icon:"🥷",cost:4000,element:"Wind"},
+{name:"Thunder Lord",icon:"⚡",cost:7000,element:"Lightning"},
+{name:"Frost Queen",icon:"👸",cost:9000,element:"Ice"},
+{name:"Shadow Assassin",icon:"👤",cost:15000,element:"Shadow"},
+{name:"Cosmic Warrior",icon:"🛸",cost:30000,element:"Cosmic"}
+];
 
-function saveChats() {
-  localStorage.setItem("procore_chats", JSON.stringify(chats));
+let data={coins:1000,gems:50,level:1,wins:0,kills:0,power:100,selected:"Fire",owned:["Fire"],heroes:["Flame Knight"],skins:[],claimed:[],score:0};
+function save(){try{localStorage.setItem("elementalLegendsSave",JSON.stringify(data))}catch(e){}}
+try{const old=JSON.parse(localStorage.getItem("elementalLegendsSave"));if(old)data={...data,...old}}catch(e){}
+
+function notify(t){let m=document.getElementById("message");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",2200)}
+function update(){
+document.getElementById("coins").textContent=data.coins;
+document.getElementById("gems").textContent=data.gems;
+document.getElementById("level").textContent=data.level;
+document.getElementById("wins").textContent=data.wins;
+document.getElementById("kills").textContent=data.kills;
+document.getElementById("power").textContent=data.power;
+let e=elements.find(x=>x.name===data.selected)||elements[0];
+document.getElementById("homeCharacter").textContent=e.icon;
+document.getElementById("homeElement").textContent=e.name;
+document.getElementById("homeDescription").textContent=e.desc;
+document.getElementById("ownedElements").textContent=data.owned.join(", ");
+document.getElementById("ownedCharacters").textContent=data.heroes.join(", ");
+document.getElementById("ownedSkins").textContent="Default Warrior"+(data.skins.length?", "+data.skins.join(", "):"");
+save();
 }
-
-function makeChat() {
-  return {
-    id: Date.now(),
-    title: "New chat",
-    messages: []
-  };
+function show(id,btn){
+document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
 }
-
-function newChat() {
-  currentChat = makeChat();
-  chats.unshift(currentChat);
-  saveChats();
-  $("messages").innerHTML = "";
-  $("welcome").style.display = "block";
-  $("prompt").value = "";
-  documentText = "";
-  $("fileStatus").textContent =
-    "ProCore can make mistakes. Check important information.";
-  $("sidebar").classList.remove("open");
+function renderElements(){
+document.getElementById("elementGrid").innerHTML=elements.map(e=>`
+<div class="card"><div class="emoji">${e.icon}</div><h3>${e.name}</h3><p>${e.desc}</p><p>POWER: ${e.power}</p>
+<button ${data.owned.includes(e.name)?"":" "} onclick="unlockElement('${e.name}')">${data.owned.includes(e.name)?(data.selected===e.name?"✓ EQUIPPED":"EQUIP"):e.cost===0?"FREE":"🪙 "+e.cost}</button></div>`).join("");
 }
-
-if (chats.length) {
-  currentChat = chats[0];
-} else {
-  currentChat = makeChat();
-  chats.push(currentChat);
-  saveChats();
+function unlockElement(n){
+let e=elements.find(x=>x.name===n);
+if(data.owned.includes(n)){data.selected=n;notify(n+" equipped!")}
+else if(data.coins>=e.cost){data.coins-=e.cost;data.owned.push(n);data.selected=n;notify(n+" unlocked!")}
+else{notify("Not enough coins!")}
+update();renderElements();
 }
-
-function buildClasses() {
-  const box = $("classList");
-  for (let i = 1; i <= 12; i++) {
-    const button = document.createElement("button");
-    button.className = "class-button" + (String(i) === currentClass ? " active" : "");
-    button.textContent = "Class " + i;
-    button.onclick = () => {
-      currentClass = String(i);
-      localStorage.setItem("procore_class", currentClass);
-      buildClasses();
-    };
-    box.appendChild(button);
-  }
+function renderCharacters(){
+document.getElementById("characterGrid").innerHTML=characters.map(c=>`
+<div class="card"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>Element: ${c.element}</p>
+<button onclick="unlockHero('${c.name}')">${data.heroes.includes(c.name)?"✓ UNLOCKED":"🪙 "+c.cost}</button></div>`).join("");
 }
-buildClasses();
-
-function toggleSidebar() {
-  $("sidebar").classList.toggle("open");
+function unlockHero(n){
+let c=characters.find(x=>x.name===n);
+if(data.heroes.includes(n)){notify("Character already unlocked!");return}
+if(!data.owned.includes(c.element)){notify("Unlock "+c.element+" first!");return}
+if(data.coins<c.cost){notify("Not enough coins!");return}
+data.coins-=c.cost;data.heroes.push(n);notify(n+" unlocked!");
+update();renderCharacters();
 }
-
-function renderMessage(role, content) {
-  $("welcome").style.display = "none";
-  const row = document.createElement("div");
-  row.className = "message " + role;
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = role === "user" ? "YOU" : "PC";
-
-  const text = document.createElement("div");
-  text.className = "message-content";
-  text.textContent = content;
-
-  row.append(avatar, text);
-  $("messages").appendChild(row);
-  $("chatArea").scrollTop = $("chatArea").scrollHeight;
+function buyCoins(){data.gems+=0;data.coins+=500;update();notify("500 bonus coins added!")}
+function buyGems(){if(data.coins<1000)return notify("Not enough coins!");data.coins-=1000;data.gems+=10;update();notify("10 gems added!")}
+function boost(){if(data.coins<500)return notify("Not enough coins!");data.coins-=500;data.power+=25;update();notify("Power upgraded!")}
+function buySkin(){if(data.skins.includes("Golden Skin"))return notify("Already owned!");if(data.coins<1000)return notify("Not enough coins!");data.coins-=1000;data.skins.push("Golden Skin");update();notify("Golden Skin unlocked!")}
+const missions=[
+{name:"First Battle",desc:"Play one battle",reward:300},
+{name:"Element Explorer",desc:"Unlock a new element",reward:500},
+{name:"Warrior Training",desc:"Defeat 5 enemies",reward:600}
+];
+function renderMissions(){
+document.getElementById("missionList").innerHTML=missions.map((m,i)=>`
+<div class="mission"><div><b>${m.name}</b><p>${m.desc} · 🪙 ${m.reward}</p></div><button onclick="claim(${i})">${data.claimed.includes(i)?"CLAIMED":"CLAIM"}</button></div>`).join("");
 }
-
-function restoreChat() {
-  $("messages").innerHTML = "";
-  if (!currentChat) return;
-
-  currentChat.messages.forEach(m => {
-    renderMessage(m.role, m.content);
-  });
-
-  if (!currentChat.messages.length) {
-    $("welcome").style.display = "block";
-  }
+function claim(i){
+if(data.claimed.includes(i))return notify("Already claimed!");
+if(i===0&&data.wins<1)return notify("Play a battle first!");
+if(i===1&&data.owned.length<2)return notify("Unlock an element first!");
+if(i===2&&data.kills<5)return notify("Defeat 5 enemies first!");
+data.claimed.push(i);data.coins+=missions[i].reward;update();renderMissions();notify("Mission completed!");
 }
-restoreChat();
-
-function addMessage(role, content) {
-  currentChat.messages.push({role, content});
-  if (role === "user" && currentChat.title === "New chat") {
-    currentChat.title = content.slice(0, 35);
-  }
-  saveChats();
-  renderMessage(role, content);
+let canvas=document.getElementById("arena"),ctx=canvas.getContext("2d");
+let player={x:0,y:0,hp:100},enemies=[],running=false,gameScore=0,lastTime=0;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+window.addEventListener("resize",resize);
+function startGame(){
+document.getElementById("game").style.display="block";
+resize();player={x:innerWidth/2,y:innerHeight/2,hp:100};
+enemies=[];gameScore=0;running=true;
+for(let i=0;i<5;i++)spawnEnemy();
+document.getElementById("hp").textContent=100;
+document.getElementById("score").textContent=0;
+requestAnimationFrame(loop);
 }
-
-function askSuggestion(text) {
-  $("prompt").value = text;
-  sendMessage();
+function spawnEnemy(){
+enemies.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,hp:2,alive:true});
 }
-
-async function createAnswer(question) {
-  if (!window.procoreReady || !window.procoreEngine) {
-    if (window.procoreLoadError) return window.procoreLoadError;
-    return "The AI model is still loading. Please wait until the status says AI ready, then try again.";
-  }
-
-  const systemPrompt = `
-You are ProCore, a helpful and intelligent learning assistant.
-
-Your job:
-- Create your own original answers using your knowledge.
-- Never copy or paste long Wikipedia search results.
-- Never pretend that you searched or verified something if you did not.
-- Answer naturally, like a helpful person having a conversation.
-- Use simple, clear English suitable for a school student.
-- Give a direct answer first.
-- Usually keep answers short, around 2 to 5 sentences.
-- Use headings or bullet points only when they make the answer easier to understand.
-- If the user asks for more detail, explain more.
-- If the user asks a follow-up, use the previous conversation.
-- For school questions, explain step by step when useful.
-- If you are uncertain, say so honestly.
-- Do not invent sources, facts, quotations or links.
-- Do not repeat the question unnecessarily.
-- Do not begin every answer with phrases like "Certainly" or "Of course".
-- Do not give a long essay unless requested.
-
-The selected school class is Class ${currentClass}.
-`;
-
-  const history = currentChat.messages.slice(-10).map(m => ({
-    role: m.role,
-    content: m.content
-  }));
-
-  if (documentText) {
-    history.push({
-      role: "user",
-      content: "Document context:\n" + documentText.slice(0, 12000)
-    });
-  }
-
-  history.push({role: "user", content: question});
-
-  const result = await window.procoreEngine.chat.completions.create({
-    messages: [
-      {role: "system", content: systemPrompt},
-      ...history
-    ],
-    temperature: 0.7,
-    max_tokens: 300
-  });
-
-  return result.choices?.[0]?.message?.content?.trim()
-    || "I couldn't create an answer. Please try again.";
+function move(dx,dy){
+if(!running)return;
+player.x=Math.max(20,Math.min(innerWidth-20,player.x+dx*22));
+player.y=Math.max(90,Math.min(innerHeight-90,player.y+dy*22));
 }
-
-async function sendMessage() {
-  if (busy) return;
-
-  const input = $("prompt");
-  const question = input.value.trim();
-  if (!question) return;
-
-  input.value = "";
-  input.style.height = "auto";
-
-  addMessage("user", question);
-  busy = true;
-  $("sendButton").disabled = true;
-
-  const typing = document.createElement("div");
-  typing.className = "message";
-  typing.id = "typing";
-  typing.innerHTML =
-    '<div class="avatar">PC</div><div class="message-content typing">Thinking...</div>';
-  $("messages").appendChild(typing);
-  $("chatArea").scrollTop = $("chatArea").scrollHeight;
-
-  try {
-    const answer = await createAnswer(question);
-    $("typing")?.remove();
-    addMessage("assistant", answer);
-  } catch (error) {
-    console.error(error);
-    $("typing")?.remove();
-    addMessage("assistant",
-      "I had trouble creating that answer. Please try again.");
-  }
-
-  busy = false;
-  $("sendButton").disabled = false;
-  $("prompt").focus();
+function attack(){
+if(!running)return;
+let target=null,dist=Infinity;
+enemies.forEach(e=>{let d=Math.hypot(e.x-player.x,e.y-player.y);if(e.alive&&d<dist){dist=d;target=e}});
+if(target&&dist<180){
+target.hp--;if(target.hp<=0){target.alive=false;gameScore++;data.kills++;data.coins+=50;spawnEnemy();notify("+50 coins!")}
+}else notify("No enemy in range!");
+document.getElementById("score").textContent=gameScore;
+update();
 }
-
-$("prompt").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
+function loop(t){
+if(!running)return;
+if(t-lastTime>1300){
+lastTime=t;
+enemies.forEach(e=>{
+if(!e.alive)return;
+let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+e.x+=dx/d*5;e.y+=dy/d*5;
+if(d<28){player.hp=Math.max(0,player.hp-3)}
 });
-
-$("prompt").addEventListener("input", event => {
-  event.target.style.height = "auto";
-  event.target.style.height =
-    Math.min(event.target.scrollHeight, 150) + "px";
+document.getElementById("hp").textContent=player.hp;
+document.getElementById("hpbar").style.width=player.hp+"%";
+if(player.hp<=0){endGame();notify("Battle over!");return}
+}
+ctx.clearRect(0,0,innerWidth,innerHeight);
+ctx.fillStyle="#111b32";ctx.fillRect(0,0,innerWidth,innerHeight);
+ctx.strokeStyle="#263c59";ctx.lineWidth=1;
+for(let x=0;x<innerWidth;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,innerHeight);ctx.stroke()}
+for(let y=0;y<innerHeight;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(innerWidth,y);ctx.stroke()}
+ctx.fillStyle="#b98aff";ctx.beginPath();ctx.arc(player.x,player.y,19,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="white";ctx.font="25px Arial";ctx.textAlign="center";ctx.fillText(elements.find(e=>e.name===data.selected).icon,player.x,player.y+9);
+enemies.forEach(e=>{if(!e.alive)return;ctx.fillStyle="#ff4b62";ctx.beginPath();ctx.arc(e.x,e.y,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="white";ctx.font="20px Arial";ctx.fillText("👾",e.x,e.y+7)});
+requestAnimationFrame(loop);
+}
+function endGame(){
+running=false;
+document.getElementById("game").style.display="none";
+if(gameScore>0){data.wins++;data.coins+=100;data.level=Math.floor(data.kills/10)+1;update();renderMissions();notify("Battle complete! +100 victory coins!")}
+}
+document.addEventListener("keydown",e=>{
+if(!running)return;
+if(e.key==="ArrowUp"||e.key==="w")move(0,-1);
+if(e.key==="ArrowDown"||e.key==="s")move(0,1);
+if(e.key==="ArrowLeft"||e.key==="a")move(-1,0);
+if(e.key==="ArrowRight"||e.key==="d")move(1,0);
+if(e.key===" "||e.key==="Enter")attack();
 });
-
-function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    alert("Voice input is not supported in this browser.");
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "en-IN";
-  recognition.interimResults = false;
-
-  recognition.onresult = event => {
-    $("prompt").value =
-      event.results[0][0].transcript;
-    $("prompt").focus();
-  };
-
-  recognition.onerror = () => {
-    alert("Voice input could not start. Please try again.");
-  };
-
-  recognition.start();
-}
-
-$("fileInput").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  $("fileStatus").textContent = "Reading " + file.name + "...";
-
-  try {
-    const name = file.name.toLowerCase();
-
-    if (name.endsWith(".txt")) {
-      documentText = await file.text();
-    } else if (name.endsWith(".pdf")) {
-      if (!window.pdfjsLib) {
-        await loadPDFLibrary();
-      }
-      const data = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({data}).promise;
-      let output = "";
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-        output += content.items.map(item => item.str).join(" ") + "\n";
-      }
-      documentText = output;
-    } else if (name.endsWith(".docx")) {
-      if (!window.mammoth) {
-        await loadDocxLibrary();
-      }
-      const result = await mammoth.extractRawText({
-        arrayBuffer: await file.arrayBuffer()
-      });
-      documentText = result.value;
-    } else {
-      throw new Error("Unsupported file type.");
-    }
-
-    $("fileStatus").textContent =
-      file.name + " attached. Ask a question about it.";
-  } catch (error) {
-    console.error(error);
-    $("fileStatus").textContent =
-      "Could not read this file. Try a TXT, PDF or DOCX document.";
-  }
-
-  event.target.value = "";
-});
-
-function loadPDFLibrary() {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    script.onload = () => {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      resolve();
-    };
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
-}
-
-function loadDocxLibrary() {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
-}
-
-function showHistory() {
-  const history = chats.map((chat, index) =>
-    `${index + 1}. ${chat.title}`
-  ).join("\n");
-
-  const choice = prompt(
-    "Chat history:\n" + (history || "No chats yet") +
-    "\n\nEnter a chat number to open it:"
-  );
-
-  if (choice === null) return;
-  const index = Number(choice) - 1;
-
-  if (chats[index]) {
-    currentChat = chats[index];
-    restoreChat();
-  }
-}
-
-function searchChats() {
-  const term = prompt("Search your chats:");
-  if (!term) return;
-
-  const results = chats.filter(chat =>
-    chat.messages.some(message =>
-      message.content.toLowerCase().includes(term.toLowerCase())
-    )
-  );
-
-  alert(results.length
-    ? results.map(chat => chat.title).join("\n")
-    : "No matching chats found.");
-}
-
-function showMemory() {
-  alert("Your chat history is saved locally in this browser. It is not cloud-synced.");
-}
-
-function showPersonalisation() {
-  const name = prompt("What should ProCore call itself in its replies?", "ProCore");
-  if (name !== null) {
-    localStorage.setItem("procore_assistant_name", name);
-    alert("Preference saved on this device.");
-  }
-}
-
-function openNCERT() {
-  window.open("https://ncert.nic.in/textbook.php", "_blank");
-}
-
-function clearHistory() {
-  if (!confirm("Delete all saved chats from this browser?")) return;
-
-  chats = [];
-  currentChat = makeChat();
-  chats.push(currentChat);
-  saveChats();
-  restoreChat();
-}
-
-window.newChat = newChat;
-window.sendMessage = sendMessage;
-window.askSuggestion = askSuggestion;
-window.startVoice = startVoice;
-window.toggleSidebar = toggleSidebar;
-window.showHistory = showHistory;
-window.searchChats = searchChats;
-window.showMemory = showMemory;
-window.showPersonalisation = showPersonalisation;
-window.openNCERT = openNCERT;
-window.clearHistory = clearHistory;
+renderElements();renderCharacters();renderMissions();update();
 </script>
 </body>
 </html>
