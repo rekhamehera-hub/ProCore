@@ -582,5 +582,16 @@ if(chats.length){
  chats.unshift(currentChat);saveChats();
 }
 </script>
+<script>
+document.body.insertAdjacentHTML(
+  "beforeend",
+  "<p id='gpu-check' style='color:white;background:#292435;padding:12px'>Checking AI support...</p>"
+);
+
+document.getElementById("gpu-check").textContent =
+  navigator.gpu
+    ? "WebGPU is available. AI test can continue."
+    : "WebGPU is not available in this browser.";
+</script>
 </body>
 </html>
